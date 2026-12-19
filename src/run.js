@@ -4,14 +4,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { renderPost, renderReel } from "./render.js";
-import { publishCarousel, publishReel, refreshToken, whoAmI } from "./publish.js";
+import { renderPost, renderReel, renderStory, renderTeaserStory } from "./render.js";
+import { publishCarousel, publishReel, publishStory, refreshToken, whoAmI } from "./publish.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config.json"), "utf8"));
 const STATE = path.join(ROOT, "state.json");
 const DRY = process.env.DRY_RUN === "true";
-const ONLY = process.env.ONLY || "both"; // post | reel | both
+const ONLY = process.env.ONLY || "both"; // post | reel | both | story
+const STORIES = cfg.stories?.enabled !== false;
 
 const sh = (cmd) => execSync(cmd, { cwd: ROOT, stdio: "pipe" }).toString().trim();
 const log = (...a) => console.log(new Date().toISOString(), ...a);
@@ -53,6 +54,8 @@ async function main() {
   if (state.postIdx >= bank.posts.length) { state.postIdx = 0; log("post bank cycled"); }
   if (state.reelIdx >= bank.reels.length) { state.reelIdx = 0; log("reel bank cycled"); }
 
+  if (ONLY === "story") return storyOnly(bank, state);
+
   const post = bank.posts[state.postIdx];
   const reel = bank.reels[state.reelIdx];
   const day = new Date().toISOString().slice(0, 10);
@@ -69,7 +72,8 @@ async function main() {
     await sharp(Buffer.from(reelSVG(reel.scenes[0], 1, 0, reel.scenes.length, 0))).jpeg({ quality: 90 }).toFile(f);
     return f;
   })() : null;
-  log("rendered", postFiles.length, "slides", reelFile ? "+ reel" : "");
+  const teaserFile = STORIES && postFiles.length ? await renderTeaserStory(post, postFiles[0], outDir) : null;
+  log("rendered", postFiles.length, "slides", reelFile ? "+ reel" : "", teaserFile ? "+ story" : "");
 
   if (DRY) {
     log("DRY RUN — not publishing.\nPost caption:\n" + captionFor(post) + "\n\nReel caption:\n" + captionFor(reel));
@@ -97,12 +101,47 @@ async function main() {
     state.reelIdx++;
   }
 
+  if (teaserFile) {
+    try { result.story = await publishStory({ imageUrl: url(teaserFile) }); log("story published", result.story); }
+    catch (e) { log("⚠️ story skipped:", e.message, "— stories need an Instagram BUSINESS account"); }
+  }
+
   // 3) remember progress
   state.history.push({ ...result, postId: post.id, reelId: reel.id });
   fs.writeFileSync(STATE, JSON.stringify(state, null, 2));
   gitCommitPush(`state ${day}`, ["state.json"]);
 
-  // 4) keep the token alive (needs GH_PAT with repo scope to write the secret back)
+  await keepTokenAlive();
+}
+
+// Tue/Thu/Sat: one "tip of the day" story made from a code slide of an already-published post.
+async function storyOnly(bank, state) {
+  const published = bank.posts.slice(0, Math.max(1, Math.min(state.postIdx, bank.posts.length)));
+  const tips = published.flatMap((p) => p.slides.slice(1).filter((sl) => sl.code || sl.body).map((sl) => ({ p, sl })));
+  const i = (state.storyIdx || 0) % tips.length;
+  const { p, sl } = tips[i];
+  const day = new Date().toISOString().slice(0, 10);
+  const relDir = path.posix.join("media", day);
+  const file = await renderStory({
+    id: `${p.id}_tip${i}`, kicker: "TIP OF THE DAY", title: sl.title.replace(/\n/g, " "),
+    code: sl.code, sub: sl.code ? undefined : sl.body, cta: "Poora post profile par ↑",
+  }, path.join(ROOT, relDir));
+  log("rendered tip story from", p.id);
+  if (DRY) { log("DRY RUN — story not published"); return; }
+  const me = await whoAmI();
+  log(`publishing story as @${me.username} (${me.account_type})`);
+  const sha = gitCommitPush(`story ${day}: ${p.id}`, [relDir]);
+  const imageUrl = `${mediaBaseUrl(sha)}/${path.relative(ROOT, file).split(path.sep).join("/")}`;
+  const id = await publishStory({ imageUrl });
+  log("story published", id);
+  state.storyIdx = (state.storyIdx || 0) + 1;
+  fs.writeFileSync(STATE, JSON.stringify(state, null, 2));
+  gitCommitPush(`state ${day} story`, ["state.json"]);
+  await keepTokenAlive();
+}
+
+// keep the token alive (needs GH_PAT with repo scope to write the secret back)
+async function keepTokenAlive() {
   if (process.env.GH_PAT && process.env.GITHUB_REPOSITORY) {
     try {
       const t = await refreshToken();
