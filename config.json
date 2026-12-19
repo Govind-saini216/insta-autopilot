@@ -1,0 +1,58 @@
+{
+  "brand": {
+    "name": "Govind Saini",
+    "handle": "@govindbuildsapps",
+    "tagline": "React · React Native · Node — Full-stack Developer",
+    "cta": "DM 'APP' to build yours 📩",
+    "accent": "#22d3ee",
+    "accent2": "#a78bfa",
+    "bg": "#0b1020",
+    "card": "#121a33",
+    "text": "#f3f4f6",
+    "muted": "#9ca3af"
+  },
+  "schedule": {
+    "timezone": "Asia/Kolkata",
+    "days": [
+      "Mon",
+      "Wed",
+      "Fri",
+      "Sun"
+    ],
+    "postHourIST": 19
+  },
+  "hashtags": {
+    "always": [
+      "#reactjs",
+      "#reactnative",
+      "#fullstackdeveloper",
+      "#webdeveloper",
+      "#appdeveloper",
+      "#javascript",
+      "#freelancedeveloper",
+      "#hireadeveloper"
+    ],
+    "pool": [
+      "#nodejs",
+      "#typescript",
+      "#nextjs",
+      "#expo",
+      "#mobileappdevelopment",
+      "#frontenddeveloper",
+      "#coding",
+      "#programming",
+      "#developerlife",
+      "#startupindia",
+      "#buildinpublic",
+      "#uiux",
+      "#webdesign",
+      "#softwaredeveloper",
+      "#codinglife",
+      "#reactdeveloper",
+      "#mern",
+      "#mernstack",
+      "#indiandeveloper",
+      "#techindia"
+    ]
+  }
+}

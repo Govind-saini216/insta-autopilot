@@ -1,0 +1,1079 @@
+{
+  "posts": [
+    {
+      "id": "p01",
+      "type": "carousel",
+      "caption": "5 React mistakes jo main har junior ke code mein dekhta hoon 👇\n\nSave karo, next PR se pehle check karna.\n\nAapka React app slow ya buggy hai? Main audit karke fix karta hoon — DM 'AUDIT'.",
+      "slides": [
+        {
+          "kicker": "REACT",
+          "title": "5 React mistakes\njo aapka app slow\nkar rahe hain",
+          "body": "Swipe → ek-ek karke fix"
+        },
+        {
+          "kicker": "01",
+          "title": "Index as key",
+          "code": "// ❌\nitems.map((it, i) => <Row key={i} />)\n\n// ✅\nitems.map(it => <Row key={it.id} />)",
+          "body": "Reorder/delete par wrong re-render + state mix-up."
+        },
+        {
+          "kicker": "02",
+          "title": "Inline objects in props",
+          "code": "// ❌ har render naya object\n<Chart style={{ margin: 8 }} />\n\n// ✅\nconst style = useMemo(() => ({ margin: 8 }), []);",
+          "body": "Memoized child phir bhi re-render hoga."
+        },
+        {
+          "kicker": "03",
+          "title": "useEffect for derived state",
+          "code": "// ❌\nuseEffect(() => setTotal(sum(cart)), [cart]);\n\n// ✅\nconst total = useMemo(() => sum(cart), [cart]);",
+          "body": "Extra render + flicker. Derive karo, store mat karo."
+        },
+        {
+          "kicker": "04",
+          "title": "Fetching in every component",
+          "body": "Same API 5 jagah call ho rahi hai?\n\n→ TanStack Query / SWR use karo.\n→ Cache, dedupe, retry — free mein.",
+          "code": "const { data } = useQuery({\n  queryKey: ['user', id],\n  queryFn: () => api.user(id)\n});"
+        },
+        {
+          "kicker": "05",
+          "title": "Giant components",
+          "body": "500+ lines ka component = untestable.\n\nSplit karo: UI component + custom hook.\nLogic hook mein, JSX component mein.",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p02",
+      "type": "carousel",
+      "caption": "React Native app ka cold start 4s se ~1s tak kaise laayein — mera playbook 🚀\n\nRN performance ek skill hai, luck nahi.\n\nAapka RN app laggy hai? DM 'SPEED' — free 15 min call.",
+      "slides": [
+        {
+          "kicker": "PLAYBOOK",
+          "title": "RN app startup:\n4s → ~1s",
+          "body": "Fixes jo main karta hoon, step by step →"
+        },
+        {
+          "kicker": "SYMPTOMS",
+          "title": "Typical slow app",
+          "body": "• Splash par 4+ sec blank\n• Saari screens eagerly imported\n• Pura Redux store hydrate hota hai\n• Bhaari PNG images"
+        },
+        {
+          "kicker": "FIX 1",
+          "title": "Hermes + lazy screens",
+          "code": "const Orders = React.lazy(\n  () => import('./screens/Orders')\n);",
+          "body": "Hermes on + lazy routes = startup par kam JS parse"
+        },
+        {
+          "kicker": "FIX 2",
+          "title": "Hydrate only what's needed",
+          "body": "Pura store persist mat karo.\nSirf auth + cart whitelist.\n\nHydration kaafi fast ho jaata hai.",
+          "code": "persistConfig = {\n  key: 'root',\n  whitelist: ['auth', 'cart']\n}"
+        },
+        {
+          "kicker": "FIX 3",
+          "title": "Images → WebP + FastImage",
+          "body": "Bhaari PNG → halka WebP\nexpo-image / FastImage se cache.\n\n= fast load + smooth scroll"
+        },
+        {
+          "kicker": "GOAL",
+          "title": "~1s cold start",
+          "body": "Fast app = users rukte hain. Simple.",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p03",
+      "type": "carousel",
+      "caption": "Ek React Native app banwane mein kitna time lagta hai? Honest breakdown 👇\n\nIdea hai lekin pata nahi kahan se shuru karein? DM 'APP' — main scope + estimate free mein deta hoon.",
+      "slides": [
+        {
+          "kicker": "FOR FOUNDERS",
+          "title": "App banwane mein\nkitna time lagta hai?",
+          "body": "Honest timeline, no fluff →"
+        },
+        {
+          "kicker": "WEEK 1",
+          "title": "Scope + Design",
+          "body": "• Features ki list → MVP cut\n• Screens ka flow (Figma)\n• Tech decisions: Expo, backend, auth"
+        },
+        {
+          "kicker": "WEEK 2–4",
+          "title": "Core build",
+          "body": "• Auth, main screens, API\n• Backend (Node/Firebase/Supabase)\n• Daily builds via Expo — aap phone par test karte ho"
+        },
+        {
+          "kicker": "WEEK 5",
+          "title": "Polish + QA",
+          "body": "• Edge cases, offline, errors\n• Performance pass\n• Analytics + crash reporting"
+        },
+        {
+          "kicker": "WEEK 6",
+          "title": "Launch",
+          "body": "• Play Store + App Store submit\n• Store screenshots, listing\n• Post-launch fixes"
+        },
+        {
+          "kicker": "TL;DR",
+          "title": "MVP: 4–6 weeks\nFull app: 2–4 months",
+          "body": "Jo 1 hafte mein promise kare, usse door raho 🙂",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p04",
+      "type": "carousel",
+      "caption": "useEffect ko 80% jagah use karna galat hai. Yeh 4 cheatsheet slides save kar lo 📌\n\n#react tips har hafte — follow for more.",
+      "slides": [
+        {
+          "kicker": "CHEATSHEET",
+          "title": "useEffect:\nkab use karna hai,\nkab nahi",
+          "body": "Swipe →"
+        },
+        {
+          "kicker": "❌ NO",
+          "title": "Derived data",
+          "code": "// ❌\nuseEffect(() => {\n  setFull(first + ' ' + last);\n}, [first, last]);\n\n// ✅\nconst full = first + ' ' + last;"
+        },
+        {
+          "kicker": "❌ NO",
+          "title": "Event handling",
+          "code": "// ❌\nuseEffect(() => {\n  if (submitted) postOrder();\n}, [submitted]);\n\n// ✅ seedha handler mein\nonClick={() => postOrder()}"
+        },
+        {
+          "kicker": "✅ YES",
+          "title": "External systems",
+          "body": "• Subscriptions (WebSocket, events)\n• DOM APIs, timers\n• Third-party widgets\n\nYahi useEffect ka asli kaam hai.",
+          "code": "useEffect(() => {\n  const ws = connect(url);\n  return () => ws.close();\n}, [url]);"
+        },
+        {
+          "kicker": "RULE",
+          "title": "\"Effects sync karte hain,\ncompute nahi karte.\"",
+          "body": "Data fetching → TanStack Query.\nComputation → useMemo ya plain variable.",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p05",
+      "type": "carousel",
+      "caption": "Mera full-stack stack 2026 mein — jo main har client project mein use karta hoon 🧰\n\nAapke project ke liye kaunsa stack sahi hai? DM karo, 5 min mein bata dunga.",
+      "slides": [
+        {
+          "kicker": "MY STACK",
+          "title": "Jo stack main\nclients ke liye\nuse karta hoon",
+          "body": "Production-tested →"
+        },
+        {
+          "kicker": "WEB",
+          "title": "Next.js + TypeScript",
+          "body": "• App Router, Server Components\n• Tailwind + shadcn/ui\n• TanStack Query for client data"
+        },
+        {
+          "kicker": "MOBILE",
+          "title": "React Native + Expo",
+          "body": "• Expo Router, EAS Build\n• Reanimated for 60fps UI\n• OTA updates — bina store review ke fix"
+        },
+        {
+          "kicker": "BACKEND",
+          "title": "Node + Postgres",
+          "body": "• Fastify / Next API routes\n• Prisma or Drizzle ORM\n• Supabase jab speed chahiye"
+        },
+        {
+          "kicker": "SHIP",
+          "title": "Vercel · EAS · Railway",
+          "body": "• CI/CD day 1 se\n• Sentry for crashes\n• PostHog for analytics"
+        },
+        {
+          "kicker": "WHY",
+          "title": "Ek stack, web + mobile\nek hi codebase se",
+          "body": "Client ka paisa bachta hai, maintenance aasan.",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p06",
+      "type": "carousel",
+      "caption": "Aapki website 3 second mein load nahi hoti = 53% visitors chale jaate hain.\n\nYeh 5 fixes main har Next.js project mein karta hoon.\n\nApni site ka free speed report chahiye? DM 'SPEED'.",
+      "slides": [
+        {
+          "kicker": "WEB PERF",
+          "title": "Slow website =\nlost customers",
+          "body": "5 fixes jo main pehle din karta hoon →"
+        },
+        {
+          "kicker": "01",
+          "title": "next/image, always",
+          "code": "<Image src={hero} alt=\"\"\n  priority sizes=\"100vw\" />",
+          "body": "Auto WebP/AVIF, lazy load, sized correctly."
+        },
+        {
+          "kicker": "02",
+          "title": "Fonts: self-host + swap",
+          "code": "import { Inter } from 'next/font/google';\nconst inter = Inter({ subsets: ['latin'] });",
+          "body": "No layout shift, no render block."
+        },
+        {
+          "kicker": "03",
+          "title": "Server Components default",
+          "body": "Client component sirf jahan interaction hai.\n\nJS bundle 40–60% chhota."
+        },
+        {
+          "kicker": "04",
+          "title": "Dynamic import heavy stuff",
+          "code": "const Map = dynamic(() => import('./Map'),\n  { ssr: false });",
+          "body": "Charts, maps, editors — first paint ko block na karein."
+        },
+        {
+          "kicker": "05",
+          "title": "Cache properly",
+          "body": "fetch() with revalidate\nCDN headers\nISR for content pages",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p07",
+      "type": "carousel",
+      "caption": "Freelance developer hire karne se pehle yeh 6 sawal zaroor poochho 🧐\n\n(Haan, mujhse bhi 😄)\n\nProject discuss karna hai? DM open hai.",
+      "slides": [
+        {
+          "kicker": "FOR CLIENTS",
+          "title": "Developer hire\nkarne se pehle\n6 sawal",
+          "body": "Paisa bachane wali slides →"
+        },
+        {
+          "kicker": "Q1",
+          "title": "\"Code kiska hoga?\"",
+          "body": "Answer hona chahiye: aapka. GitHub repo aapke naam par, day 1 se."
+        },
+        {
+          "kicker": "Q2",
+          "title": "\"Weekly demo doge?\"",
+          "body": "Agar 'end mein dikhaunga' bole — red flag 🚩\nHar hafte working build chahiye."
+        },
+        {
+          "kicker": "Q3",
+          "title": "\"Launch ke baad kaun fix karega?\"",
+          "body": "Kitne din ka support, kya covered — pehle likhwa lo."
+        },
+        {
+          "kicker": "Q4",
+          "title": "\"Kaunsa stack aur kyun?\"",
+          "body": "Agar explain nahi kar paaye simple words mein, samjha nahi hai."
+        },
+        {
+          "kicker": "Q5 + Q6",
+          "title": "\"Pehle kya banaya?\"\n\"Store par live hai?\"",
+          "body": "Live links maango. Screenshots nahi, live apps.",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p08",
+      "type": "carousel",
+      "caption": "TypeScript mein yeh 4 patterns seekh lo, 90% 'any' khatam 💪\n\nSave + share with your team.",
+      "slides": [
+        {
+          "kicker": "TYPESCRIPT",
+          "title": "4 patterns jo\n'any' ko khatam\nkar dete hain",
+          "body": "Swipe →"
+        },
+        {
+          "kicker": "01",
+          "title": "Discriminated unions",
+          "code": "type State =\n  | { status: 'loading' }\n  | { status: 'error'; error: string }\n  | { status: 'ok'; data: User[] };\n\nif (s.status === 'ok') s.data // ✅ typed"
+        },
+        {
+          "kicker": "02",
+          "title": "satisfies",
+          "code": "const routes = {\n  home: '/',\n  profile: '/me'\n} satisfies Record<string, string>;\n\nroutes.home // literal type preserved"
+        },
+        {
+          "kicker": "03",
+          "title": "Generic components",
+          "code": "function List<T>({ items, render }: {\n  items: T[];\n  render: (t: T) => React.ReactNode;\n}) { ... }"
+        },
+        {
+          "kicker": "04",
+          "title": "zod → infer",
+          "code": "const User = z.object({\n  id: z.string(), age: z.number()\n});\ntype User = z.infer<typeof User>;",
+          "body": "Runtime validation + types, ek source.",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p09",
+      "type": "carousel",
+      "caption": "Clinic ke liye appointment app kaise banti hai — web + Android + iOS, ek codebase, ~5 hafte ka plan 🩺📱\n\nAapke business ke liye bhi app chahiye? DM 'APP'.",
+      "slides": [
+        {
+          "kicker": "APP IDEA",
+          "title": "Clinic appointment\napp — 5 weeks,\n3 platforms",
+          "body": "Main kaise banaunga →"
+        },
+        {
+          "kicker": "PROBLEM",
+          "title": "Receptionist pura din calls par",
+          "body": "Patients ko slot pata nahi, double booking, no reminders."
+        },
+        {
+          "kicker": "BUILD",
+          "title": "Expo + Supabase",
+          "body": "• Patient app (RN) + Doctor dashboard (Next.js)\n• Realtime slots via Supabase\n• WhatsApp reminders via API"
+        },
+        {
+          "kicker": "FEATURES",
+          "title": "Kya banega",
+          "body": "✓ Slot booking with live availability\n✓ Reschedule / cancel\n✓ Prescription PDF\n✓ UPI payments"
+        },
+        {
+          "kicker": "GOAL",
+          "title": "Kam calls,\nkam no-shows",
+          "body": "Doctor ka time bache, patients khush.",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p10",
+      "type": "carousel",
+      "caption": "React Native mein 60fps animations ka secret: Reanimated + UI thread 🎯\n\nSmooth app chahiye? Main wahi banata hoon. DM.",
+      "slides": [
+        {
+          "kicker": "RN ANIMATION",
+          "title": "Janky animation ka\nilaaj: Reanimated",
+          "body": "JS thread se bahar niklo →"
+        },
+        {
+          "kicker": "WHY",
+          "title": "Animated API JS thread par chalta hai",
+          "body": "JS busy = animation drop.\nReanimated worklets UI thread par chalte hain = always 60fps."
+        },
+        {
+          "kicker": "CODE",
+          "title": "Basic shared value",
+          "code": "const x = useSharedValue(0);\nconst style = useAnimatedStyle(() => ({\n  transform: [{ translateX: x.value }]\n}));\nx.value = withSpring(100);"
+        },
+        {
+          "kicker": "GESTURE",
+          "title": "Drag with Gesture Handler",
+          "code": "const pan = Gesture.Pan()\n  .onUpdate(e => { x.value = e.translationX; })\n  .onEnd(() => { x.value = withSpring(0); });"
+        },
+        {
+          "kicker": "TIP",
+          "title": "Layout animations free mein",
+          "code": "<Animated.View\n  entering={FadeInDown}\n  exiting={FadeOut}\n  layout={Layout.springify()} />",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p11",
+      "type": "carousel",
+      "caption": "MVP banane ka sahi tareeka: pehle 1 feature, phir 10 🎯\n\nBahut saare founders yahin fail hote hain.\n\nApne idea ka MVP scope free mein karwana hai? DM 'MVP'.",
+      "slides": [
+        {
+          "kicker": "FOR FOUNDERS",
+          "title": "MVP = Minimum\nnahi, Meaningful",
+          "body": "Jo main har founder ko bolta hoon →"
+        },
+        {
+          "kicker": "01",
+          "title": "Ek core action",
+          "body": "Uber: ride book karo.\nZomato: khana order karo.\n\nAapka ek action kya hai? Baaki sab baad mein."
+        },
+        {
+          "kicker": "02",
+          "title": "Auth ko simple rakho",
+          "body": "Phone OTP ya Google login. Bas.\nProfile editing, forgot password — v2."
+        },
+        {
+          "kicker": "03",
+          "title": "Admin panel = Supabase/Retool",
+          "body": "Custom admin mat banwao MVP mein. Time aur paisa dono bachte hain."
+        },
+        {
+          "kicker": "04",
+          "title": "Analytics day 1",
+          "body": "Kaun kahan drop ho raha hai — yeh data hi next version decide karta hai."
+        },
+        {
+          "kicker": "05",
+          "title": "4 weeks, phir users ke paas",
+          "body": "Perfect app jo kisi ne use nahi ki < buggy app jo 100 log use karte hain.",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p12",
+      "type": "carousel",
+      "caption": "Node.js API ko production-ready banane ki checklist ✅\n\nYeh sab main har backend mein default karta hoon. Save it.",
+      "slides": [
+        {
+          "kicker": "BACKEND",
+          "title": "Production-ready\nNode API checklist",
+          "body": "10 cheezein, swipe →"
+        },
+        {
+          "kicker": "SECURITY",
+          "title": "Basics",
+          "body": "☐ helmet + CORS whitelist\n☐ Rate limiting\n☐ zod validation on every input\n☐ Secrets in env, never in code"
+        },
+        {
+          "kicker": "RELIABILITY",
+          "title": "Don't crash silently",
+          "body": "☐ Central error handler\n☐ Structured logs (pino)\n☐ Health endpoint /healthz\n☐ Graceful shutdown"
+        },
+        {
+          "kicker": "DATA",
+          "title": "DB hygiene",
+          "body": "☐ Migrations (Prisma/Drizzle)\n☐ Indexes on filter columns\n☐ Connection pooling\n☐ Daily backups tested"
+        },
+        {
+          "kicker": "OBSERVE",
+          "title": "Know before users do",
+          "body": "☐ Sentry\n☐ Uptime monitor\n☐ Slow query alerts",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p13",
+      "type": "carousel",
+      "caption": "Ek React Native app banwane ka asli kharcha kitna hai? 2026 ka honest answer 💰\n\nExact quote chahiye? Features DM karo, 24 ghante mein estimate.",
+      "slides": [
+        {
+          "kicker": "PRICING",
+          "title": "App banwane ka\nasli kharcha",
+          "body": "Honest ranges, no 'depends' →"
+        },
+        {
+          "kicker": "TIER 1",
+          "title": "Simple MVP",
+          "body": "Login + 4–6 screens + basic backend\n\n⏱ 3–5 weeks\n\nExample: booking, catalogue, service app"
+        },
+        {
+          "kicker": "TIER 2",
+          "title": "Business app",
+          "body": "Payments, notifications, admin panel, maps\n\n⏱ 6–10 weeks\n\nExample: delivery, marketplace, clinic"
+        },
+        {
+          "kicker": "TIER 3",
+          "title": "Platform",
+          "body": "Multi-role, realtime, chat, analytics\n\n⏱ 3–5 months\n\nExample: Uber-like, social, fintech"
+        },
+        {
+          "kicker": "SAVE ₹",
+          "title": "Kharcha kaise kam karein",
+          "body": "• Expo + Supabase (no custom infra)\n• Ek codebase: web + iOS + Android\n• MVP first, features baad mein",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p14",
+      "type": "carousel",
+      "caption": "React state management 2026: Redux zaroori nahi hai 🙅‍♂️\n\nYeh decision tree save karo.",
+      "slides": [
+        {
+          "kicker": "STATE",
+          "title": "Kaunsa state\nmanagement\nuse karein?",
+          "body": "Decision tree →"
+        },
+        {
+          "kicker": "SERVER DATA",
+          "title": "API se aaya data?",
+          "body": "→ TanStack Query / SWR\n\nCache, loading, refetch — sab handled. Redux mein mat daalo."
+        },
+        {
+          "kicker": "URL STATE",
+          "title": "Filters, tabs, page?",
+          "body": "→ URL search params\n\nShareable, back button works, refresh-safe."
+        },
+        {
+          "kicker": "LOCAL",
+          "title": "Ek component ka?",
+          "body": "→ useState / useReducer\n\nLift karo sirf jab 2+ siblings ko chahiye."
+        },
+        {
+          "kicker": "GLOBAL UI",
+          "title": "Theme, auth, cart?",
+          "body": "→ Zustand (3 lines) ya Context\n\nRedux Toolkit sirf bahut complex flows ke liye.",
+          "code": "const useCart = create(set => ({\n  items: [],\n  add: i => set(s => ({ items: [...s.items, i] }))\n}));",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p15",
+      "type": "carousel",
+      "caption": "Kirana store ke liye inventory + billing app — offline-first, ~4 hafte ka plan 🛒\n\nChhote business ke liye bhi custom app affordable hai. DM 'APP' for a free consultation.",
+      "slides": [
+        {
+          "kicker": "APP IDEA",
+          "title": "Kirana billing app:\n4 weeks, offline-first",
+          "body": "Main kaise banaunga →"
+        },
+        {
+          "kicker": "PROBLEM",
+          "title": "Register mein hisaab, udhaar yaad nahi",
+          "body": "Internet kabhi hai kabhi nahi. Existing apps complex + mehenge."
+        },
+        {
+          "kicker": "BUILD",
+          "title": "RN + WatermelonDB + Node sync",
+          "body": "• Offline billing, baad mein sync\n• Barcode scan via camera\n• Udhaar (credit) ledger per customer"
+        },
+        {
+          "kicker": "FEATURES",
+          "title": "Kya banega",
+          "body": "✓ 3-tap billing\n✓ WhatsApp par bill PDF\n✓ Low-stock alerts\n✓ Daily sales report"
+        },
+        {
+          "kicker": "GOAL",
+          "title": "Billing minutes se\nseconds mein",
+          "body": "Hisaab app mein, udhaar yaad rakhne ki tension khatam.",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p16",
+      "type": "carousel",
+      "caption": "Expo vs bare React Native — 2026 mein kaunsa chunein? Clear answer 👇\n\nConfused ho apne project ke liye? DM karo.",
+      "slides": [
+        {
+          "kicker": "RN",
+          "title": "Expo ya bare\nReact Native?",
+          "body": "2026 ka honest answer →"
+        },
+        {
+          "kicker": "EXPO ✅",
+          "title": "95% apps ke liye Expo",
+          "body": "• EAS Build: Mac ke bina iOS build\n• OTA updates\n• Expo Router, expo-image, camera, notifications — sab ready\n• Config plugins se native code bhi chalta hai"
+        },
+        {
+          "kicker": "BARE 🤔",
+          "title": "Bare sirf jab",
+          "body": "• Koi rare native SDK jo config plugin se na chale\n• Existing native app mein RN add karna ho"
+        },
+        {
+          "kicker": "MYTH",
+          "title": "\"Expo slow hai\"",
+          "body": "2019 ki baat. Aaj Expo = React Native + tooling. Same performance."
+        },
+        {
+          "kicker": "MY TAKE",
+          "title": "Expo se shuru karo.\nEject kabhi zaroorat nahi padegi.",
+          "body": "Main naye projects Expo par hi shuru karta hoon.",
+          "cta": true
+        }
+      ]
+    }
+  ],
+  "reels": [
+    {
+      "id": "r01",
+      "caption": "Yeh ek line aapka React app 2x fast kar sakti hai ⚡\n\nFollow for daily React/RN tips.",
+      "scenes": [
+        {
+          "title": "Aapka React list\nslow hai?",
+          "sub": "Yeh 1 fix dekho 👇",
+          "dur": 2.5
+        },
+        {
+          "title": "Problem",
+          "code": "{items.map((item, i) => (\n  <Card key={i} {...item} />\n))}",
+          "sub": "index as key ❌",
+          "dur": 3.5
+        },
+        {
+          "title": "Fix",
+          "code": "{items.map(item => (\n  <Card key={item.id} {...item} />\n))}",
+          "sub": "stable id ✅",
+          "dur": 3.5
+        },
+        {
+          "title": "Kyun?",
+          "sub": "Index key = React ko lagta hai\nsab badal gaya → sab re-render",
+          "dur": 3.5
+        },
+        {
+          "title": "Save karo 📌",
+          "sub": "Aur apne junior ko bhejo",
+          "dur": 2.5,
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "r02",
+      "caption": "App banwana hai? Yeh 3 cheezein pehle decide karo 📱\n\nDM 'APP' — free scope call.",
+      "scenes": [
+        {
+          "title": "App banwane\nse pehle",
+          "sub": "3 decisions 👇",
+          "dur": 2.5
+        },
+        {
+          "title": "1. Ek core feature",
+          "sub": "User app kholke sabse pehle\nkya karega? Bas wahi banao.",
+          "dur": 3.5
+        },
+        {
+          "title": "2. Web bhi ya sirf mobile?",
+          "sub": "React Native + Next.js =\nek codebase, teen platforms",
+          "dur": 3.5
+        },
+        {
+          "title": "3. Backend kahan?",
+          "sub": "Supabase/Firebase = fast start\nCustom Node = full control",
+          "dur": 3.5
+        },
+        {
+          "title": "Confused?",
+          "sub": "DM 'APP' — 15 min mein\nscope clear kar dunga",
+          "dur": 3,
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "r03",
+      "caption": "useEffect se data fetch karna band karo 🛑\n\nTanStack Query use karo. Yeh dekho kyun.",
+      "scenes": [
+        {
+          "title": "useEffect se\nfetch kar rahe ho?",
+          "sub": "Rukko ✋",
+          "dur": 2.5
+        },
+        {
+          "title": "Yeh dikhta hai",
+          "code": "useEffect(() => {\n  setLoading(true);\n  fetch(url).then(r => r.json())\n    .then(setData)\n    .finally(() => setLoading(false));\n}, [url]);",
+          "sub": "No cache, no retry, race conditions ❌",
+          "dur": 4.5
+        },
+        {
+          "title": "Yeh hona chahiye",
+          "code": "const { data, isLoading } = useQuery({\n  queryKey: ['todos', url],\n  queryFn: () => fetch(url).then(r => r.json())\n});",
+          "sub": "Cache + dedupe + retry ✅",
+          "dur": 4.5
+        },
+        {
+          "title": "Result",
+          "sub": "Kam code, kam bugs,\nfast UI",
+          "dur": 3,
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "r04",
+      "caption": "Clinic ki phone calls aadhi kaise karein? Ek simple appointment app 🩺\n\nAapke business ka bhi process automate ho sakta hai. DM.",
+      "scenes": [
+        {
+          "title": "Clinic mein din bhar\nphone calls?",
+          "sub": "Ek app se kam karo 👇",
+          "dur": 3
+        },
+        {
+          "title": "Problem",
+          "sub": "Receptionist pura din\nappointment calls pe",
+          "dur": 3
+        },
+        {
+          "title": "Solution",
+          "sub": "React Native app:\nlive slots, book, reschedule,\nWhatsApp reminder",
+          "dur": 4
+        },
+        {
+          "title": "5 weeks",
+          "sub": "Android + iOS + doctor dashboard\nEk codebase",
+          "dur": 3.5
+        },
+        {
+          "title": "Aapka business?",
+          "sub": "DM 'APP' — batao kya\nautomate karna hai",
+          "dur": 3,
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "r05",
+      "caption": "React Native app ka cold start 3 sec se zyada hai? Yeh 3 cheezein check karo 🚀",
+      "scenes": [
+        {
+          "title": "RN app slow\nopen hoti hai?",
+          "sub": "3 checks 👇",
+          "dur": 2.5
+        },
+        {
+          "title": "1. Hermes on hai?",
+          "code": "// android/gradle.properties\nhermesEnabled=true",
+          "sub": "Expo mein default ✅",
+          "dur": 3.5
+        },
+        {
+          "title": "2. Sab screens import?",
+          "code": "const Orders = React.lazy(\n  () => import('./Orders')\n);",
+          "sub": "Lazy load karo",
+          "dur": 3.5
+        },
+        {
+          "title": "3. Store hydration",
+          "sub": "Pura redux persist mat karo.\nSirf auth + cart.",
+          "dur": 3.5
+        },
+        {
+          "title": "Target: ~1s",
+          "sub": "Apne app ka audit chahiye?\nDM 'SPEED'",
+          "dur": 3,
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "r06",
+      "caption": "Freelance dev hire kar rahe ho? Yeh ek sawal zaroor poochho 🧐",
+      "scenes": [
+        {
+          "title": "Developer hire\nkar rahe ho?",
+          "sub": "Yeh ek sawal poochho 👇",
+          "dur": 2.5
+        },
+        {
+          "title": "\"Code kiske naam\npar hoga?\"",
+          "sub": "",
+          "dur": 3
+        },
+        {
+          "title": "Sahi jawab",
+          "sub": "\"Aapke. GitHub repo aapka,\nday 1 se access.\"",
+          "dur": 3.5
+        },
+        {
+          "title": "Galat jawab",
+          "sub": "\"Project complete hone ke\nbaad de denge\"  🚩",
+          "dur": 3.5
+        },
+        {
+          "title": "Main kaise kaam karta hoon",
+          "sub": "Aapka repo, weekly demo,\nsupport clear. DM.",
+          "dur": 3.5,
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "r07",
+      "caption": "Zustand: Redux ka 90% kaam 3 lines mein 🐻",
+      "scenes": [
+        {
+          "title": "Redux boilerplate\nse thak gaye?",
+          "sub": "Zustand dekho 👇",
+          "dur": 2.5
+        },
+        {
+          "title": "Store",
+          "code": "const useCart = create(set => ({\n  items: [],\n  add: i => set(s => ({\n    items: [...s.items, i]\n  }))\n}));",
+          "sub": "Bas. Yahi pura store hai.",
+          "dur": 4.5
+        },
+        {
+          "title": "Use",
+          "code": "const items = useCart(s => s.items);\nconst add = useCart(s => s.add);",
+          "sub": "Selector = only needed re-renders",
+          "dur": 4
+        },
+        {
+          "title": "No Provider.\nNo actions. No reducers.",
+          "sub": "Follow for more 🔥",
+          "dur": 3,
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "r08",
+      "caption": "Website 3 sec mein load nahi hoti = aadhe customers gaye 📉\n\nFree speed check chahiye? DM 'SPEED'.",
+      "scenes": [
+        {
+          "title": "Aapki website\nkitni fast hai?",
+          "sub": "3 sec se zyada = 53% log chale gaye",
+          "dur": 3.5
+        },
+        {
+          "title": "Fix 1",
+          "sub": "Images → next/image\n(auto WebP, lazy)",
+          "dur": 3
+        },
+        {
+          "title": "Fix 2",
+          "sub": "Heavy components →\ndynamic import",
+          "dur": 3
+        },
+        {
+          "title": "Fix 3",
+          "sub": "Server Components default,\nclient sirf jahan zaroori",
+          "dur": 3.5
+        },
+        {
+          "title": "Free speed report",
+          "sub": "Apni site ka link DM karo",
+          "dur": 3,
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "r09",
+      "caption": "TypeScript tip: 'any' hatao, discriminated union lagao 💪",
+      "scenes": [
+        {
+          "title": "API state ko\ntype kaise karein?",
+          "sub": "No more 'any' 👇",
+          "dur": 2.5
+        },
+        {
+          "title": "❌",
+          "code": "type State = {\n  loading: boolean;\n  error?: string;\n  data?: User[];\n};",
+          "sub": "loading + data dono true? 🤔",
+          "dur": 4
+        },
+        {
+          "title": "✅",
+          "code": "type State =\n  | { status: 'loading' }\n  | { status: 'error'; error: string }\n  | { status: 'ok'; data: User[] };",
+          "sub": "Impossible states = impossible",
+          "dur": 4.5
+        },
+        {
+          "title": "Narrowing free mein",
+          "code": "if (s.status === 'ok') {\n  s.data // User[] ✅\n}",
+          "sub": "",
+          "dur": 3.5,
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "r10",
+      "caption": "Kirana store ke liye billing app — offline, fast, WhatsApp bill 🛒\n\nChhota business, bada impact. DM 'APP'.",
+      "scenes": [
+        {
+          "title": "Kirana store\n+ custom app?",
+          "sub": "Haan. Dekho 👇",
+          "dur": 2.5
+        },
+        {
+          "title": "Problem",
+          "sub": "Register mein hisaab,\nudhaar yaad nahi,\ninternet kabhi-kabhi",
+          "dur": 3.5
+        },
+        {
+          "title": "Build",
+          "sub": "React Native, offline-first\nBarcode scan, WhatsApp bill",
+          "dur": 3.5
+        },
+        {
+          "title": "Goal",
+          "sub": "Billing seconds mein\nUdhaar: sab app mein",
+          "dur": 3.5
+        },
+        {
+          "title": "Aapka business?",
+          "sub": "DM 'APP' — free consultation",
+          "dur": 3,
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "r11",
+      "caption": "React Native animation janky hai? Reanimated use karo — UI thread par 60fps 🎯",
+      "scenes": [
+        {
+          "title": "Animation\nhakla rahi hai?",
+          "sub": "Reason + fix 👇",
+          "dur": 2.5
+        },
+        {
+          "title": "Reason",
+          "sub": "Animated API JS thread par.\nJS busy → frames drop.",
+          "dur": 3.5
+        },
+        {
+          "title": "Fix: Reanimated",
+          "code": "const x = useSharedValue(0);\nconst style = useAnimatedStyle(() => ({\n  transform: [{ translateX: x.value }]\n}));\nx.value = withSpring(100);",
+          "sub": "UI thread par chalta hai",
+          "dur": 5
+        },
+        {
+          "title": "Bonus",
+          "code": "<Animated.View entering={FadeInDown} />",
+          "sub": "Layout animations free 🎁",
+          "dur": 3.5,
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "r12",
+      "caption": "MVP ka matlab 'kam features' nahi — 'ek feature jo kaam kare' 🎯\n\nIdea hai? DM 'MVP'.",
+      "scenes": [
+        {
+          "title": "MVP banwa rahe ho?",
+          "sub": "Yeh galti mat karna 👇",
+          "dur": 2.5
+        },
+        {
+          "title": "Galti",
+          "sub": "\"Login, profile, chat, payments,\nadmin, analytics — sab v1 mein\"",
+          "dur": 4
+        },
+        {
+          "title": "Sahi",
+          "sub": "Ek core action.\nPhone OTP. Supabase admin.\n4 weeks mein users ke haath mein.",
+          "dur": 4
+        },
+        {
+          "title": "Kyun?",
+          "sub": "Users batayenge kya banana hai.\nAap nahi, main nahi.",
+          "dur": 3.5
+        },
+        {
+          "title": "Idea hai?",
+          "sub": "DM 'MVP' — free scoping",
+          "dur": 3,
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "r13",
+      "caption": "Node API mein yeh 4 cheezein nahi hain = production ready nahi hai ⚠️",
+      "scenes": [
+        {
+          "title": "Aapka backend\nproduction-ready hai?",
+          "sub": "4 checks 👇",
+          "dur": 2.5
+        },
+        {
+          "title": "1. Validation",
+          "code": "const Body = z.object({\n  email: z.string().email()\n});\nBody.parse(req.body);",
+          "sub": "Har input par zod",
+          "dur": 4
+        },
+        {
+          "title": "2. Rate limit\n3. Helmet + CORS",
+          "sub": "Warna ek script aapka\nserver gira degi",
+          "dur": 3.5
+        },
+        {
+          "title": "4. Sentry + logs",
+          "sub": "Users se pehle aapko pata chale",
+          "dur": 3,
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "r14",
+      "caption": "Expo ya bare React Native? 2026 mein jawab simple hai 📱",
+      "scenes": [
+        {
+          "title": "Expo ya bare RN?",
+          "sub": "2026 answer 👇",
+          "dur": 2.5
+        },
+        {
+          "title": "Expo",
+          "sub": "EAS Build (no Mac needed)\nOTA updates\nRouter, camera, notifications ready",
+          "dur": 4
+        },
+        {
+          "title": "Bare",
+          "sub": "Sirf jab rare native SDK\nconfig plugin se na chale",
+          "dur": 3.5
+        },
+        {
+          "title": "\"Expo slow hai\"",
+          "sub": "2019 ki baat. Aaj same perf.",
+          "dur": 3
+        },
+        {
+          "title": "Mera take",
+          "sub": "Expo se shuru karo.\nFollow for more 🔥",
+          "dur": 3,
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "r15",
+      "caption": "App banwane ka asli kharcha — honest ranges 💰\n\nExact quote: features DM karo.",
+      "scenes": [
+        {
+          "title": "App banwane mein\nkitna lagta hai?",
+          "sub": "Honest answer 👇",
+          "dur": 2.5
+        },
+        {
+          "title": "Simple MVP",
+          "sub": "Login + 5 screens + backend\n3–5 weeks",
+          "dur": 3.5
+        },
+        {
+          "title": "Business app",
+          "sub": "Payments, notifications, admin\n6–10 weeks",
+          "dur": 3.5
+        },
+        {
+          "title": "Platform",
+          "sub": "Multi-role, realtime, chat\n3–5 months",
+          "dur": 3.5
+        },
+        {
+          "title": "Exact quote?",
+          "sub": "Features DM karo —\n24 ghante mein estimate",
+          "dur": 3,
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "r16",
+      "caption": "Next.js mein yeh ek line bundle 40% chhota kar deti hai 📦",
+      "scenes": [
+        {
+          "title": "Bundle bada\nho gaya?",
+          "sub": "1 line fix 👇",
+          "dur": 2.5
+        },
+        {
+          "title": "Problem",
+          "code": "import Chart from './Chart'; // 300KB\n\nexport default function Page() {\n  return <Chart data={d} />;\n}",
+          "sub": "First load mein chart ka pura JS",
+          "dur": 4.5
+        },
+        {
+          "title": "Fix",
+          "code": "const Chart = dynamic(\n  () => import('./Chart'),\n  { ssr: false, loading: () => <Skeleton/> }\n);",
+          "sub": "Load jab dikhe",
+          "dur": 4.5
+        },
+        {
+          "title": "Maps, editors,\ncharts — sab aise",
+          "sub": "Save 📌",
+          "dur": 3,
+          "cta": true
+        }
+      ]
+    }
+  ]
+}
