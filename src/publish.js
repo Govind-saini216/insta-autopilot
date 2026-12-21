@@ -1,7 +1,11 @@
-// Publishes a carousel or a reel through the official Instagram API (Instagram Login flavour).
-// Docs: https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/content-publishing
-// Unversioned = your app's default API version (always current for a new app). Override with e.g. https://graph.instagram.com/v26.0
-const API = (process.env.IG_API_BASE || "https://graph.instagram.com").replace(/\/$/, "");
+// Publishes carousels, reels and stories through the official Instagram API.
+// Two login flavours:
+//   IG_LOGIN=unified   (default) – newer apps: graph.facebook.com + System-user access token (never expires)
+//   IG_LOGIN=instagram – older apps: graph.instagram.com + Instagram-login token (60 days, refreshable)
+// Docs: https://developers.facebook.com/docs/instagram-platform/content-publishing
+// Unversioned base = your app's default API version. Override with e.g. IG_API_BASE=https://graph.facebook.com/v26.0
+const LOGIN = (process.env.IG_LOGIN || "unified").toLowerCase();
+const API = (process.env.IG_API_BASE || (LOGIN === "instagram" ? "https://graph.instagram.com" : "https://graph.facebook.com")).replace(/\/$/, "");
 const TOKEN = process.env.IG_ACCESS_TOKEN;
 const IG_ID = process.env.IG_USER_ID;
 
@@ -66,6 +70,7 @@ export async function publishLimit() {
 
 // Long-lived Instagram tokens last 60 days; refreshing returns a NEW token.
 export async function refreshToken() {
+  if (LOGIN !== "instagram") throw new Error("system-user token never expires, no refresh needed");
   const url = `${API.replace(/\/v[\d.]+$/, "")}/refresh_access_token?grant_type=ig_refresh_token&access_token=${TOKEN}`;
   const res = await fetch(url);
   const json = await res.json();
@@ -74,5 +79,9 @@ export async function refreshToken() {
 }
 
 export async function whoAmI() {
+  if (LOGIN !== "instagram") {
+    const r = await ig("GET", IG_ID, { fields: "id,username" });
+    return { user_id: r.id, username: r.username, account_type: "professional (unified login)" };
+  }
   return ig("GET", "me", { fields: "user_id,username,account_type" });
 }

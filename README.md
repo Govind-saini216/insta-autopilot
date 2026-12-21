@@ -15,6 +15,11 @@ config.json         → aapka naam, handle, tagline, CTA, colors, hashtags
 
 ---
 
+
+> **Update (Dec 2026):** naye Meta apps mein "Instagram login" band hai. Ye project ab default **Unified login** use karta hai:
+> `IG_ACCESS_TOKEN` = Business portfolio ka **System-user access token** (kabhi expire nahi hota, `GH_PAT` refresh ki zaroorat nahi),
+> `IG_USER_ID` = Instagram account ki ID (Business settings → Instagram profiles). Purane apps ke liye repo variable `IG_LOGIN=instagram` set karo.
+
 ## Setup (ek baar, ~30 min)
 
 ### 1. Instagram account ready karo
