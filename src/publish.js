@@ -1,10 +1,11 @@
 // Publishes carousels, reels and stories through the official Instagram API.
 // Two login flavours:
-//   IG_LOGIN=unified   (default) – newer apps: graph.facebook.com + System-user access token (never expires)
-//   IG_LOGIN=instagram – older apps: graph.instagram.com + Instagram-login token (60 days, refreshable)
+//   unified   – graph.facebook.com + Facebook/System-user token (starts with "EAA", system-user never expires)
+//   instagram – graph.instagram.com + Instagram-login token (starts with "IG", 60 days, auto-refreshed)
+// Picked automatically from the token prefix; force with repo variable IG_LOGIN=unified|instagram.
 // Docs: https://developers.facebook.com/docs/instagram-platform/content-publishing
 // Unversioned base = your app's default API version. Override with e.g. IG_API_BASE=https://graph.facebook.com/v26.0
-const LOGIN = (process.env.IG_LOGIN || "unified").toLowerCase();
+const LOGIN = (process.env.IG_LOGIN || ((process.env.IG_ACCESS_TOKEN || "").startsWith("IG") ? "instagram" : "unified")).toLowerCase();
 const API = (process.env.IG_API_BASE || (LOGIN === "instagram" ? "https://graph.instagram.com" : "https://graph.facebook.com")).replace(/\/$/, "");
 const TOKEN = process.env.IG_ACCESS_TOKEN;
 const IG_ID = process.env.IG_USER_ID;
