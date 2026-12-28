@@ -4,3 +4,4 @@ out/
 assets/fonts/.cache/
 .cache/
 models/
+__pycache__/
