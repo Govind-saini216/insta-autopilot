@@ -2,8 +2,13 @@ name: Instagram autopilot
 
 on:
   schedule:
-    # 12:51 IST (07:21 UTC) on Mon, Wed, Fri -> 3 carousel posts per week. Reels are made by hand.
-    - cron: "21 7 * * 1,3,5"
+    # Times in IST (GitHub may start a run 5-20 min late, so they are set a little early)
+    # Posts (carousel): Mon, Wed, Fri ~2:30 PM IST
+    - cron: "51 8 * * 1,3,5"
+    # Reels: Tue, Thu ~7:30 PM IST
+    - cron: "51 13 * * 2,4"
+    # Reel: Sat ~8:30 PM IST
+    - cron: "51 14 * * 6"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -39,7 +44,7 @@ jobs:
           MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
           IG_LOGIN: ${{ vars.IG_LOGIN }}
           DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
-          ONLY: ${{ github.event_name == 'schedule' && 'post' || inputs.only || 'both' }}
+          ONLY: ${{ github.event.schedule == '51 8 * * 1,3,5' && 'post' || github.event_name == 'schedule' && 'reel' || inputs.only || 'both' }}
         run: node src/run.js
       - name: Upload preview (dry run)
         if: ${{ inputs.dry_run }}

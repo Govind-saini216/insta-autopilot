@@ -13,13 +13,9 @@
   },
   "schedule": {
     "timezone": "Asia/Kolkata",
-    "days": [
-      "Mon",
-      "Wed",
-      "Fri"
-    ],
-    "postHourIST": 13,
-    "note": "Automation posts carousels only; reels are made by hand."
+    "posts": "Mon/Wed/Fri ~2:30 PM IST",
+    "reels": "Tue/Thu ~7:30 PM IST, Sat ~8:30 PM IST",
+    "manual": "Sunday ~9 PM: hand-made showcase reel"
   },
   "hashtags": {
     "always": [
