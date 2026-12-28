@@ -64,6 +64,17 @@ export async function publishReel({ videoUrl, caption, coverUrl }) {
   return id;
 }
 
+// Stories need a Business account; Creator accounts get an API error here (caught by run.js).
+export async function publishStory({ imageUrl, videoUrl }) {
+  if (!TOKEN || !IG_ID) throw new Error("IG_ACCESS_TOKEN / IG_USER_ID missing");
+  const params = { media_type: "STORIES" };
+  if (videoUrl) params.video_url = videoUrl; else params.image_url = imageUrl;
+  const { id: container } = await ig("POST", `${IG_ID}/media`, params);
+  await waitForContainer(container, { timeoutMs: videoUrl ? 10 * 60 * 1000 : 3 * 60 * 1000 });
+  const { id } = await ig("POST", `${IG_ID}/media_publish`, { creation_id: container });
+  return id;
+}
+
 export async function publishLimit() {
   const r = await ig("GET", `${IG_ID}/content_publishing_limit`, { fields: "quota_usage,config" });
   return r.data?.[0];

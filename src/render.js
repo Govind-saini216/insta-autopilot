@@ -17,7 +17,7 @@ const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config.json"), "utf8"));
 const B = cfg.brand;
 
 // Emoji don't render well in SVG rasterizers: map common marks to text glyphs, drop the rest.
-const EMOJI_MAP = { "❌": "✗", "✅": "✓", "🚩": "⚑", "📌": "★", "🔥": "★", "🎁": "★", "📩": "✉", "👇": "↓", "✋": "■", "😄": ":)", "🙂": ":)", "🤔": "?", "⚠️": "!", "🎯": "◎" };
+const EMOJI_MAP = { "❌": "✗", "✅": "✓", "🚩": "⚑", "📌": "★", "🔥": "★", "🎁": "★", "📩": "✉", "👇": "↓", "👆": "↑", "👉": "→", "💡": "★", "📱": "", "✋": "■", "😄": ":)", "🙂": ":)", "🤔": "?", "⚠️": "!", "🎯": "◎" };
 export const clean = (s = "") =>
   String(s).replace(/\p{Extended_Pictographic}\uFE0F?/gu, (m) => EMOJI_MAP[m] ?? EMOJI_MAP[m.replace("\uFE0F", "")] ?? "");
 const esc = (s = "") =>
@@ -127,8 +127,9 @@ export function slideSVG(slide, idx, total) {
   let y = 150;
   let body = "";
   if (slide.kicker) {
-    body += `<rect x="${X}" y="${y - 44}" width="${measure(slide.kicker, 26) + 48}" height="60" rx="30" fill="url(#acc)" opacity="0.18"/>
-      <text x="${X + 24}" y="${y - 4}" font-family="Inter" font-size="26" font-weight="700" fill="${B.accent}" letter-spacing="3">${esc(slide.kicker)}</text>`;
+    const kc = slide.kickerColor;
+    body += `<rect x="${X}" y="${y - 44}" width="${measure(slide.kicker, 26) + (kc ? 72 : 48)}" height="60" rx="30" fill="${kc || "url(#acc)"}" opacity="${kc ? 0.2 : 0.18}"/>
+      <text x="${X + 24}" y="${y - 4}" font-family="Inter" font-size="26" font-weight="700" fill="${kc || B.accent}" letter-spacing="3">${esc(slide.kicker)}</text>`;
     y += 70;
   }
   const isCover = idx === 0;
@@ -174,6 +175,11 @@ export function reelSVG(scene, progress /*0..1 in scene*/, sceneIdx, total, glob
   const op = ease;
   let y = 560;
   let body = "";
+  if (scene.badge) {
+    const bw = measure(scene.badge.text, 40) + 70;
+    body += `<rect x="${X}" y="${y - 120}" width="${bw}" height="84" rx="42" fill="${scene.badge.color}" opacity="0.2"/>
+      <text x="${X + 35}" y="${y - 64}" font-family="Inter" font-size="40" font-weight="800" fill="${scene.badge.color}" letter-spacing="3">${esc(scene.badge.text)}</text>`;
+  }
   const tSize = (scene.title || "").length > 22 ? 78 : 92;
   const tLines = wrap(scene.title || "", tSize, CW);
   body += textBlock(tLines, X, y + tSize * 0.85, tSize, { weight: 800, lh: 1.1 });
@@ -212,6 +218,64 @@ export function reelSVG(scene, progress /*0..1 in scene*/, sceneIdx, total, glob
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${background(W, H)}${bar}${head}
     <g transform="translate(0 ${dy.toFixed(1)})" opacity="${op.toFixed(3)}">${body}</g>
     <text x="${W / 2}" y="${H - 300}" font-family="Inter" font-size="30" font-weight="600" fill="${B.muted}" text-anchor="middle">Follow for daily React / RN tips</text></svg>`;
+}
+
+// ---------- STORY (1080x1920) ----------
+// Instagram draws its own bars/profile at the top and the reply box at the bottom,
+// so content stays inside y ≈ 280–1640.
+export function storySVG(story) {
+  const W = 1080, H = 1920, X = 90, CW = W - 180;
+  let y = 0, body = "";
+  if (story.kicker) {
+    body += `<rect x="${X}" y="${y}" width="${measure(story.kicker, 28) + 52}" height="64" rx="32" fill="url(#acc)" opacity="0.18"/>
+      <text x="${X + 26}" y="${y + 43}" font-family="Inter" font-size="28" font-weight="700" fill="${B.accent}" letter-spacing="3">${esc(story.kicker)}</text>`;
+    y += 110;
+  }
+  const tSize = (story.title || "").length > 26 ? 76 : 88;
+  const tLines = wrap(story.title || "", tSize, CW);
+  body += textBlock(tLines, X, y + tSize * 0.85, tSize, { weight: 800, lh: 1.1 });
+  y += tLines.length * tSize * 1.1 + 50;
+  if (story.code) {
+    const cb = codeBox(story.code, X, y, CW, 34);
+    body += cb.svg;
+    y += cb.h + 50;
+  }
+  if (story.sub) {
+    const sLines = wrap(story.sub, 44, CW);
+    body += textBlock(sLines, X, y + 44 * 0.85, 44, { fill: "#d1d5db", lh: 1.4, weight: 500 });
+    y += sLines.length * 44 * 1.4;
+  }
+  const top = 300, bottom = 1380; // content area above the CTA
+  const off = Math.max(top, Math.round(top + (bottom - top - y) / 2));
+  const cta = story.cta || B.cta;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${background(W, H)}
+    <g transform="translate(0 ${off})">${body}</g>
+    <rect x="${X}" y="1440" width="${CW}" height="120" rx="30" fill="url(#acc)"/>
+    <text x="${W / 2}" y="1517" font-family="Inter" font-size="40" font-weight="800" fill="#0b1020" text-anchor="middle">${esc(cta)}</text>
+    <text x="${W / 2}" y="1620" font-family="Inter" font-size="32" font-weight="700" fill="${B.text}" text-anchor="middle">${esc(B.handle)}</text></svg>`;
+}
+
+export async function renderStory(story, outDir) {
+  fs.mkdirSync(outDir, { recursive: true });
+  const f = path.join(outDir, `${story.id}_story.jpg`);
+  await sharp(Buffer.from(storySVG(story))).jpeg({ quality: 92 }).toFile(f);
+  return f;
+}
+
+// Teaser story for today's carousel: its cover slide framed in 9:16 with a "new post" nudge.
+export async function renderTeaserStory(post, coverFile, outDir) {
+  fs.mkdirSync(outDir, { recursive: true });
+  const W = 1080, H = 1920, cw = 820, ch = Math.round(cw * 1350 / 1080), cx = (W - cw) / 2, cy = 400;
+  const frame = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${background(W, H)}
+    <text x="${W / 2}" y="330" font-family="Inter" font-size="64" font-weight="800" fill="${B.text}" text-anchor="middle">Naya post aa gaya ★</text>
+    <rect x="${cx - 6}" y="${cy - 6}" width="${cw + 12}" height="${ch + 12}" rx="28" fill="url(#acc)"/>
+    <text x="${W / 2}" y="${cy + ch + 90}" font-family="Inter" font-size="40" font-weight="700" fill="${B.accent}" text-anchor="middle">Profile par poora padho ↑</text>
+    <text x="${W / 2}" y="${cy + ch + 150}" font-family="Inter" font-size="32" font-weight="600" fill="${B.muted}" text-anchor="middle">${esc(B.handle)}</text></svg>`;
+  const mask = Buffer.from(`<svg width="${cw}" height="${ch}"><rect width="${cw}" height="${ch}" rx="24" fill="#fff"/></svg>`);
+  const cover = await sharp(coverFile).resize(cw, ch).composite([{ input: mask, blend: "dest-in" }]).png().toBuffer();
+  const f = path.join(outDir, `${post.id}_teaser_story.jpg`);
+  await sharp(Buffer.from(frame)).composite([{ input: cover, left: Math.round(cx), top: cy }]).jpeg({ quality: 92 }).toFile(f);
+  return f;
 }
 
 export async function renderPost(item, outDir) {

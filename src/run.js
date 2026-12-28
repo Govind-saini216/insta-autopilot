@@ -25,7 +25,9 @@ function hashtags(seed) {
   // deterministic shuffle per item so the same post always gets the same tags
   let s = [...seed].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
   for (let i = pool.length - 1; i > 0; i--) { s = (s * 1103515245 + 12345) >>> 0; const j = s % (i + 1); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-  return [...cfg.hashtags.always, ...pool.slice(0, 8)].join(" ");
+  // Instagram allows at most 5 hashtags per post (2026)
+  const always = cfg.hashtags.always.slice(0, 3);
+  return [...always, ...pool.filter((t) => !always.includes(t)).slice(0, 5 - always.length)].join(" ");
 }
 const captionFor = (item) => `${item.caption.trim()}\n.\n.\n.\n${hashtags(item.id)}`;
 
