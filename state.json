@@ -1,5 +1,5 @@
 {
-  "postIdx": 1,
+  "postIdx": 2,
   "reelIdx": 1,
   "history": [
     {
@@ -8,6 +8,14 @@
       "reel": "18066253106547304",
       "postId": "p01",
       "reelId": "r01"
+    },
+    {
+      "day": "2026-12-28",
+      "post": "17899180677437677",
+      "reel": null,
+      "postId": "p02",
+      "reelId": "r02"
     }
-  ]
+  ],
+  "storyIdx": 0
 }
