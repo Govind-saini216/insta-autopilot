@@ -81,6 +81,12 @@ export async function linkedInstagramAccounts() {
   return (r.data || []).map((p) => ({ page: p.name, ig_id: p.instagram_business_account?.id, ig_username: p.instagram_business_account?.username }));
 }
 
+export async function accountSummary() {
+  const a = await ig("GET", IG_ID, { fields: "username,followers_count,follows_count,media_count,biography,website" });
+  const m = await ig("GET", `${IG_ID}/media`, { fields: "media_product_type,timestamp,like_count,comments_count,caption", limit: "25" });
+  return { account: a, media: (m.data || []).map((x) => ({ type: x.media_product_type, at: x.timestamp, likes: x.like_count, comments: x.comments_count, caption: (x.caption || "").split("\n")[0].slice(0, 60) })) };
+}
+
 export async function publishLimit() {
   const r = await ig("GET", `${IG_ID}/content_publishing_limit`, { fields: "quota_usage,config" });
   return r.data?.[0];

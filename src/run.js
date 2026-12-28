@@ -5,7 +5,7 @@ import path from "node:path";
 import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { renderPost, renderReel, renderStory, renderTeaserStory } from "./render.js";
-import { publishCarousel, publishReel, publishStory, publishLimit, linkedInstagramAccounts, refreshToken, whoAmI } from "./publish.js";
+import { publishCarousel, publishReel, publishStory, publishLimit, linkedInstagramAccounts, accountSummary, refreshToken, whoAmI } from "./publish.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config.json"), "utf8"));
@@ -58,6 +58,7 @@ async function check() {
   const me = await whoAmI();
   log(`OK: connected as @${me.username} (id ${me.user_id}, ${me.account_type})`);
   try { log("publishing quota (24h):", JSON.stringify(await publishLimit())); } catch (e) { log("quota check skipped:", e.message); }
+  try { console.log("ACCOUNT_SUMMARY " + JSON.stringify(await accountSummary())); } catch (e) { log("summary skipped:", e.message); }
 }
 
 async function main() {
