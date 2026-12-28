@@ -5,7 +5,7 @@ import path from "node:path";
 import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { renderPost, renderReel, renderStory, renderTeaserStory } from "./render.js";
-import { publishCarousel, publishReel, publishStory, publishLimit, refreshToken, whoAmI } from "./publish.js";
+import { publishCarousel, publishReel, publishStory, publishLimit, linkedInstagramAccounts, refreshToken, whoAmI } from "./publish.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config.json"), "utf8"));
@@ -50,6 +50,11 @@ function gitCommitPush(message, paths) {
 
 // ONLY=check: verify token + account, publish nothing
 async function check() {
+  if (!process.env.IG_ACCESS_TOKEN) throw new Error("IG_ACCESS_TOKEN secret missing");
+  try {
+    for (const a of await linkedInstagramAccounts()) log(`page "${a.page}" -> instagram @${a.ig_username || "none"} | IG_USER_ID should be: ${a.ig_id || "-"}`);
+  } catch (e) { log("could not list pages:", e.message); }
+  if (!process.env.IG_USER_ID) throw new Error("IG_USER_ID secret missing (use the id printed above)");
   const me = await whoAmI();
   log(`OK: connected as @${me.username} (id ${me.user_id}, ${me.account_type})`);
   try { log("publishing quota (24h):", JSON.stringify(await publishLimit())); } catch (e) { log("quota check skipped:", e.message); }

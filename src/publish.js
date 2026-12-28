@@ -75,6 +75,12 @@ export async function publishStory({ imageUrl, videoUrl }) {
   return id;
 }
 
+// Lists the Facebook Pages this token can see and the Instagram account linked to each (for IG_USER_ID).
+export async function linkedInstagramAccounts() {
+  const r = await ig("GET", "me/accounts", { fields: "name,instagram_business_account{id,username}" });
+  return (r.data || []).map((p) => ({ page: p.name, ig_id: p.instagram_business_account?.id, ig_username: p.instagram_business_account?.username }));
+}
+
 export async function publishLimit() {
   const r = await ig("GET", `${IG_ID}/content_publishing_limit`, { fields: "quota_usage,config" });
   return r.data?.[0];
