@@ -290,8 +290,26 @@ export async function renderPost(item, outDir) {
   return files;
 }
 
+// Audio: Hindi voice per scene + original beat (tools/voice.py). Scene lengths follow the voice.
+function buildAudio(item, outDir) {
+  if (process.env.REEL_AUDIO === "off") return null;
+  try {
+    const j = path.join(outDir, `${item.id}_reel.json`);
+    fs.writeFileSync(j, JSON.stringify(item));
+    const out = execFileSync(process.env.PYTHON || "python3", [path.join(ROOT, "tools", "voice.py"), j, outDir],
+      { stdio: ["ignore", "pipe", "inherit"], maxBuffer: 1 << 20 }).toString().trim().split("\n").pop();
+    fs.rmSync(j, { force: true });
+    return JSON.parse(out); // { durs, audio, voice }
+  } catch (e) {
+    console.error("audio build failed, using silent track:", e.message);
+    return null;
+  }
+}
+
 export async function renderReel(item, outDir, { fps = 24 } = {}) {
   fs.mkdirSync(outDir, { recursive: true });
+  const audio = buildAudio(item, outDir);
+  if (audio) item = { ...item, scenes: item.scenes.map((sc, i) => ({ ...sc, dur: audio.durs[i] ?? sc.dur })) };
   const frameDir = path.join(outDir, `${item.id}_frames`);
   fs.rmSync(frameDir, { recursive: true, force: true });
   fs.mkdirSync(frameDir);
@@ -314,13 +332,16 @@ export async function renderReel(item, outDir, { fps = 24 } = {}) {
     }
   }
   const mp4 = path.join(outDir, `${item.id}.mp4`);
-  // Silent audio track: Instagram Reels API requires an audio stream.
+  // Instagram Reels API requires an audio stream: voice+beat when available, else silence.
+  const audioIn = audio ? ["-i", audio.audio] : ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"];
   execFileSync("ffmpeg", [
-    "-y", "-framerate", String(fps), "-i", path.join(frameDir, "f%05d.png"),
-    "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
+    "-y", "-framerate", String(fps), "-i", path.join(frameDir, "f%05d.png"), ...audioIn,
     "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
-    "-r", String(fps), "-movflags", "+faststart", "-c:a", "aac", "-b:a", "96k", mp4,
+    "-r", String(fps), "-movflags", "+faststart",
+    ...(audio ? ["-af", "loudnorm=I=-14:TP=-1.5:LRA=11"] : []),
+    "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2", mp4,
   ], { stdio: "pipe" });
+  if (audio) fs.rmSync(audio.audio, { force: true });
   fs.rmSync(frameDir, { recursive: true, force: true });
   return mp4;
 }

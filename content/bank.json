@@ -618,28 +618,33 @@
         {
           "title": "App banwane\nse pehle",
           "sub": "3 decisions 👇",
-          "dur": 2.5
+          "dur": 2.5,
+          "vo": "ऐप बनवाने से पहले, ये तीन बातें तय करो।"
         },
         {
           "title": "1. Ek core feature",
           "sub": "User app kholke sabse pehle\nkya karega? Bas wahi banao.",
-          "dur": 3.5
+          "dur": 3.5,
+          "vo": "पहला, एक मेन फ़ीचर। यूज़र ऐप खोलकर सबसे पहले क्या करेगा? बस वही बनाओ।"
         },
         {
           "title": "2. Web bhi ya sirf mobile?",
           "sub": "React Native + Next.js =\nek codebase, teen platforms",
-          "dur": 3.5
+          "dur": 3.5,
+          "vo": "दूसरा, सिर्फ़ मोबाइल या वेब भी? रिएक्ट नेटिव और नेक्स्ट जे एस से एक ही कोड, तीनों जगह।"
         },
         {
           "title": "3. Backend kahan?",
           "sub": "Supabase/Firebase = fast start\nCustom Node = full control",
-          "dur": 3.5
+          "dur": 3.5,
+          "vo": "तीसरा, बैकएंड। जल्दी शुरू करना है तो सुपाबेस, पूरा कंट्रोल चाहिए तो नोड।"
         },
         {
           "title": "Confused?",
           "sub": "DM 'APP' — 15 min mein\nscope clear kar dunga",
           "dur": 3,
-          "cta": true
+          "cta": true,
+          "vo": "कन्फ़्यूज़ हो? डीएम करो ऐप, पंद्रह मिनट में सब क्लियर।"
         }
       ]
     },
@@ -650,25 +655,29 @@
         {
           "title": "useEffect se\nfetch kar rahe ho?",
           "sub": "Rukko ✋",
-          "dur": 2.5
+          "dur": 2.5,
+          "vo": "यूज़ इफ़ेक्ट से डेटा फ़ेच कर रहे हो? रुको।"
         },
         {
           "title": "Yeh dikhta hai",
           "code": "useEffect(() => {\n  setLoading(true);\n  fetch(url).then(r => r.json())\n    .then(setData)\n    .finally(() => setLoading(false));\n}, [url]);",
           "sub": "No cache, no retry, race conditions ❌",
-          "dur": 4.5
+          "dur": 4.5,
+          "vo": "इसमें ना कैश है, ना रिट्राई, और रेस कंडीशन का खतरा।"
         },
         {
           "title": "Yeh hona chahiye",
           "code": "const { data, isLoading } = useQuery({\n  queryKey: ['todos', url],\n  queryFn: () => fetch(url).then(r => r.json())\n});",
           "sub": "Cache + dedupe + retry ✅",
-          "dur": 4.5
+          "dur": 4.5,
+          "vo": "यूज़ क्वेरी इस्तेमाल करो। कैश और रिट्राई सब मिल जाता है।"
         },
         {
           "title": "Result",
           "sub": "Kam code, kam bugs,\nfast UI",
           "dur": 3,
-          "cta": true
+          "cta": true,
+          "vo": "कम कोड, कम बग, और तेज़ यूआई।"
         }
       ]
     },
@@ -679,28 +688,33 @@
         {
           "title": "Clinic mein din bhar\nphone calls?",
           "sub": "Ek app se kam karo 👇",
-          "dur": 3
+          "dur": 3,
+          "vo": "क्लिनिक में दिन भर फ़ोन कॉल्स? एक ऐप से ये काम कम हो सकता है।"
         },
         {
           "title": "Problem",
           "sub": "Receptionist pura din\nappointment calls pe",
-          "dur": 3
+          "dur": 3,
+          "vo": "रिसेप्शनिस्ट का पूरा दिन अपॉइंटमेंट कॉल्स में जाता है।"
         },
         {
           "title": "Solution",
           "sub": "React Native app:\nlive slots, book, reschedule,\nWhatsApp reminder",
-          "dur": 4
+          "dur": 4,
+          "vo": "रिएक्ट नेटिव ऐप में लाइव स्लॉट, बुकिंग, और व्हाट्सऐप रिमाइंडर।"
         },
         {
           "title": "5 weeks",
           "sub": "Android + iOS + doctor dashboard\nEk codebase",
-          "dur": 3.5
+          "dur": 3.5,
+          "vo": "एंड्रॉइड, आईफ़ोन, और डॉक्टर डैशबोर्ड, एक ही कोड से।"
         },
         {
           "title": "Aapka business?",
           "sub": "DM 'APP' — batao kya\nautomate karna hai",
           "dur": 3,
-          "cta": true
+          "cta": true,
+          "vo": "आपका बिज़नेस क्या है? डीएम करो, बताओ क्या ऑटोमेट करना है।"
         }
       ]
     },
@@ -711,30 +725,35 @@
         {
           "title": "RN app slow\nopen hoti hai?",
           "sub": "3 checks 👇",
-          "dur": 2.5
+          "dur": 2.5,
+          "vo": "रिएक्ट नेटिव ऐप धीरे खुलती है? तीन चीज़ें चेक करो।"
         },
         {
           "title": "1. Hermes on hai?",
           "code": "// android/gradle.properties\nhermesEnabled=true",
           "sub": "Expo mein default ✅",
-          "dur": 3.5
+          "dur": 3.5,
+          "vo": "पहला, हर्मीस चालू है? एक्सपो में ये पहले से ऑन होता है।"
         },
         {
           "title": "2. Sab screens import?",
           "code": "const Orders = React.lazy(\n  () => import('./Orders')\n);",
           "sub": "Lazy load karo",
-          "dur": 3.5
+          "dur": 3.5,
+          "vo": "दूसरा, सारी स्क्रीन एक साथ इम्पोर्ट मत करो, लेज़ी लोड करो।"
         },
         {
           "title": "3. Store hydration",
           "sub": "Pura redux persist mat karo.\nSirf auth + cart.",
-          "dur": 3.5
+          "dur": 3.5,
+          "vo": "तीसरा, पूरा स्टोर सेव मत करो, सिर्फ़ लॉगिन और कार्ट।"
         },
         {
           "title": "Target: ~1s",
           "sub": "Apne app ka audit chahiye?\nDM 'SPEED'",
           "dur": 3,
-          "cta": true
+          "cta": true,
+          "vo": "टारगेट है एक सेकंड। ऑडिट चाहिए तो डीएम करो स्पीड।"
         }
       ]
     },
@@ -745,28 +764,33 @@
         {
           "title": "Developer hire\nkar rahe ho?",
           "sub": "Yeh ek sawal poochho 👇",
-          "dur": 2.5
+          "dur": 2.5,
+          "vo": "डेवलपर हायर कर रहे हो? ये एक सवाल ज़रूर पूछो।"
         },
         {
           "title": "\"Code kiske naam\npar hoga?\"",
           "sub": "",
-          "dur": 3
+          "dur": 3,
+          "vo": "कोड किसके नाम पर होगा?"
         },
         {
           "title": "Sahi jawab",
           "sub": "\"Aapke. GitHub repo aapka,\nday 1 se access.\"",
-          "dur": 3.5
+          "dur": 3.5,
+          "vo": "सही जवाब है, आपके नाम पर। पहले दिन से गिटहब रिपो आपका।"
         },
         {
           "title": "Galat jawab",
           "sub": "\"Project complete hone ke\nbaad de denge\"  🚩",
-          "dur": 3.5
+          "dur": 3.5,
+          "vo": "अगर बोले, प्रोजेक्ट पूरा होने के बाद देंगे, तो सावधान।"
         },
         {
           "title": "Main kaise kaam karta hoon",
           "sub": "Aapka repo, weekly demo,\nsupport clear. DM.",
           "dur": 3.5,
-          "cta": true
+          "cta": true,
+          "vo": "मेरे साथ रिपो आपका, और हर हफ़्ते डेमो। डीएम करो।"
         }
       ]
     },
@@ -777,25 +801,29 @@
         {
           "title": "Redux boilerplate\nse thak gaye?",
           "sub": "Zustand dekho 👇",
-          "dur": 2.5
+          "dur": 2.5,
+          "vo": "रिडक्स के बॉयलरप्लेट से थक गए? ज़ुस्टैंड देखो।"
         },
         {
           "title": "Store",
           "code": "const useCart = create(set => ({\n  items: [],\n  add: i => set(s => ({\n    items: [...s.items, i]\n  }))\n}));",
           "sub": "Bas. Yahi pura store hai.",
-          "dur": 4.5
+          "dur": 4.5,
+          "vo": "बस इतना सा कोड, और पूरा स्टोर तैयार।"
         },
         {
           "title": "Use",
           "code": "const items = useCart(s => s.items);\nconst add = useCart(s => s.add);",
           "sub": "Selector = only needed re-renders",
-          "dur": 4
+          "dur": 4,
+          "vo": "सेलेक्टर से सिर्फ़ ज़रूरी हिस्सा री-रेंडर होता है।"
         },
         {
           "title": "No Provider.\nNo actions. No reducers.",
           "sub": "Follow for more 🔥",
           "dur": 3,
-          "cta": true
+          "cta": true,
+          "vo": "ना प्रोवाइडर, ना एक्शन, ना रिड्यूसर। ऐसी और टिप्स के लिए फ़ॉलो करो।"
         }
       ]
     },
@@ -806,28 +834,33 @@
         {
           "title": "Aapki website\nkitni fast hai?",
           "sub": "3 sec se zyada = 53% log chale gaye",
-          "dur": 3.5
+          "dur": 3.5,
+          "vo": "आपकी वेबसाइट कितनी तेज़ है? तीन सेकंड से ज़्यादा लगे, तो आधे से ज़्यादा लोग चले जाते हैं।"
         },
         {
           "title": "Fix 1",
           "sub": "Images → next/image\n(auto WebP, lazy)",
-          "dur": 3
+          "dur": 3,
+          "vo": "पहला फ़िक्स, इमेज के लिए नेक्स्ट इमेज।"
         },
         {
           "title": "Fix 2",
           "sub": "Heavy components →\ndynamic import",
-          "dur": 3
+          "dur": 3,
+          "vo": "दूसरा, भारी कंपोनेंट को डायनामिक इम्पोर्ट करो।"
         },
         {
           "title": "Fix 3",
           "sub": "Server Components default,\nclient sirf jahan zaroori",
-          "dur": 3.5
+          "dur": 3.5,
+          "vo": "तीसरा, सर्वर कंपोनेंट्स। क्लाइंट सिर्फ़ जहाँ ज़रूरी हो।"
         },
         {
           "title": "Free speed report",
           "sub": "Apni site ka link DM karo",
           "dur": 3,
-          "cta": true
+          "cta": true,
+          "vo": "फ़्री स्पीड रिपोर्ट चाहिए? अपनी साइट का लिंक डीएम करो।"
         }
       ]
     },
@@ -838,26 +871,30 @@
         {
           "title": "API state ko\ntype kaise karein?",
           "sub": "No more 'any' 👇",
-          "dur": 2.5
+          "dur": 2.5,
+          "vo": "एपीआई स्टेट को टाइप कैसे करें? अब एनी नहीं।"
         },
         {
           "title": "❌",
           "code": "type State = {\n  loading: boolean;\n  error?: string;\n  data?: User[];\n};",
           "sub": "loading + data dono true? 🤔",
-          "dur": 4
+          "dur": 4,
+          "vo": "ये तरीका गलत है, लोडिंग और डेटा दोनों एक साथ ट्रू हो सकते हैं।"
         },
         {
           "title": "✅",
           "code": "type State =\n  | { status: 'loading' }\n  | { status: 'error'; error: string }\n  | { status: 'ok'; data: User[] };",
           "sub": "Impossible states = impossible",
-          "dur": 4.5
+          "dur": 4.5,
+          "vo": "स्टेटस वाला यूनियन टाइप बनाओ, गलत हालत बन ही नहीं सकती।"
         },
         {
           "title": "Narrowing free mein",
           "code": "if (s.status === 'ok') {\n  s.data // User[] ✅\n}",
           "sub": "",
           "dur": 3.5,
-          "cta": true
+          "cta": true,
+          "vo": "और टाइपस्क्रिप्ट खुद सही टाइप समझ जाता है।"
         }
       ]
     },
@@ -868,28 +905,33 @@
         {
           "title": "Kirana store\n+ custom app?",
           "sub": "Haan. Dekho 👇",
-          "dur": 2.5
+          "dur": 2.5,
+          "vo": "किराना स्टोर के लिए अपना ऐप? हाँ, देखो।"
         },
         {
           "title": "Problem",
           "sub": "Register mein hisaab,\nudhaar yaad nahi,\ninternet kabhi-kabhi",
-          "dur": 3.5
+          "dur": 3.5,
+          "vo": "रजिस्टर में हिसाब, उधार याद नहीं रहता, और इंटरनेट कभी-कभी।"
         },
         {
           "title": "Build",
           "sub": "React Native, offline-first\nBarcode scan, WhatsApp bill",
-          "dur": 3.5
+          "dur": 3.5,
+          "vo": "ऐसा ऐप जो बिना इंटरनेट भी चले, बारकोड स्कैन करे, और व्हाट्सऐप पर बिल भेजे।"
         },
         {
           "title": "Goal",
           "sub": "Billing seconds mein\nUdhaar: sab app mein",
-          "dur": 3.5
+          "dur": 3.5,
+          "vo": "बिलिंग सेकंडों में, और सारा उधार ऐप में।"
         },
         {
           "title": "Aapka business?",
           "sub": "DM 'APP' — free consultation",
           "dur": 3,
-          "cta": true
+          "cta": true,
+          "vo": "आपका बिज़नेस क्या है? डीएम करो ऐप, फ़्री सलाह।"
         }
       ]
     },
@@ -900,25 +942,29 @@
         {
           "title": "Animation\nhakla rahi hai?",
           "sub": "Reason + fix 👇",
-          "dur": 2.5
+          "dur": 2.5,
+          "vo": "ऐनिमेशन अटक रही है? वजह और फ़िक्स देखो।"
         },
         {
           "title": "Reason",
           "sub": "Animated API JS thread par.\nJS busy → frames drop.",
-          "dur": 3.5
+          "dur": 3.5,
+          "vo": "एनिमेटेड एपीआई जेएस थ्रेड पर चलती है। थ्रेड बिज़ी, तो फ़्रेम ड्रॉप।"
         },
         {
           "title": "Fix: Reanimated",
           "code": "const x = useSharedValue(0);\nconst style = useAnimatedStyle(() => ({\n  transform: [{ translateX: x.value }]\n}));\nx.value = withSpring(100);",
           "sub": "UI thread par chalta hai",
-          "dur": 5
+          "dur": 5,
+          "vo": "रीऐनिमेटेड इस्तेमाल करो, ये यूआई थ्रेड पर चलता है।"
         },
         {
           "title": "Bonus",
           "code": "<Animated.View entering={FadeInDown} />",
           "sub": "Layout animations free 🎁",
           "dur": 3.5,
-          "cta": true
+          "cta": true,
+          "vo": "बोनस, लेआउट ऐनिमेशन फ़्री में।"
         }
       ]
     },
@@ -929,28 +975,33 @@
         {
           "title": "MVP banwa rahe ho?",
           "sub": "Yeh galti mat karna 👇",
-          "dur": 2.5
+          "dur": 2.5,
+          "vo": "एमवीपी बनवा रहे हो? ये गलती मत करना।"
         },
         {
           "title": "Galti",
           "sub": "\"Login, profile, chat, payments,\nadmin, analytics — sab v1 mein\"",
-          "dur": 4
+          "dur": 4,
+          "vo": "लॉगिन, चैट, पेमेंट, एडमिन, सब पहले वर्ज़न में।"
         },
         {
           "title": "Sahi",
           "sub": "Ek core action.\nPhone OTP. Supabase admin.\n4 weeks mein users ke haath mein.",
-          "dur": 4
+          "dur": 4,
+          "vo": "सही तरीका, एक मेन काम, फ़ोन ओटीपी, और चार हफ़्ते में यूज़र्स के हाथ में।"
         },
         {
           "title": "Kyun?",
           "sub": "Users batayenge kya banana hai.\nAap nahi, main nahi.",
-          "dur": 3.5
+          "dur": 3.5,
+          "vo": "क्यों? क्योंकि क्या बनाना है, ये यूज़र्स बताएँगे।"
         },
         {
           "title": "Idea hai?",
           "sub": "DM 'MVP' — free scoping",
           "dur": 3,
-          "cta": true
+          "cta": true,
+          "vo": "आइडिया है? डीएम करो एमवीपी।"
         }
       ]
     },
@@ -961,24 +1012,28 @@
         {
           "title": "Aapka backend\nproduction-ready hai?",
           "sub": "4 checks 👇",
-          "dur": 2.5
+          "dur": 2.5,
+          "vo": "आपका बैकएंड प्रोडक्शन के लिए तैयार है? चार चेक।"
         },
         {
           "title": "1. Validation",
           "code": "const Body = z.object({\n  email: z.string().email()\n});\nBody.parse(req.body);",
           "sub": "Har input par zod",
-          "dur": 4
+          "dur": 4,
+          "vo": "पहला, हर इनपुट को ज़ॉड से वैलिडेट करो।"
         },
         {
           "title": "2. Rate limit\n3. Helmet + CORS",
           "sub": "Warna ek script aapka\nserver gira degi",
-          "dur": 3.5
+          "dur": 3.5,
+          "vo": "रेट लिमिट, हेलमेट और कोर्स लगाओ, वरना एक स्क्रिप्ट सर्वर गिरा देगी।"
         },
         {
           "title": "4. Sentry + logs",
           "sub": "Users se pehle aapko pata chale",
           "dur": 3,
-          "cta": true
+          "cta": true,
+          "vo": "और सेंट्री के साथ लॉग्स, ताकि यूज़र्स से पहले आपको पता चले।"
         }
       ]
     },
@@ -989,28 +1044,33 @@
         {
           "title": "Expo ya bare RN?",
           "sub": "2026 answer 👇",
-          "dur": 2.5
+          "dur": 2.5,
+          "vo": "एक्सपो या बेयर रिएक्ट नेटिव? आज का जवाब।"
         },
         {
           "title": "Expo",
           "sub": "EAS Build (no Mac needed)\nOTA updates\nRouter, camera, notifications ready",
-          "dur": 4
+          "dur": 4,
+          "vo": "एक्सपो में बिना मैक के बिल्ड, ओवर द एयर अपडेट, सब तैयार।"
         },
         {
           "title": "Bare",
           "sub": "Sirf jab rare native SDK\nconfig plugin se na chale",
-          "dur": 3.5
+          "dur": 3.5,
+          "vo": "बेयर सिर्फ़ तब, जब कोई खास नेटिव एसडीके ना चले।"
         },
         {
           "title": "\"Expo slow hai\"",
           "sub": "2019 ki baat. Aaj same perf.",
-          "dur": 3
+          "dur": 3,
+          "vo": "एक्सपो धीमा है, ये पुरानी बात है।"
         },
         {
           "title": "Mera take",
           "sub": "Expo se shuru karo.\nFollow for more 🔥",
           "dur": 3,
-          "cta": true
+          "cta": true,
+          "vo": "मेरी राय, एक्सपो से शुरू करो। फ़ॉलो करो।"
         }
       ]
     },
@@ -1021,28 +1081,33 @@
         {
           "title": "App banwane mein\nkitna lagta hai?",
           "sub": "Honest answer 👇",
-          "dur": 2.5
+          "dur": 2.5,
+          "vo": "ऐप बनवाने में कितना टाइम लगता है? सही जवाब।"
         },
         {
           "title": "Simple MVP",
           "sub": "Login + 5 screens + backend\n3–5 weeks",
-          "dur": 3.5
+          "dur": 3.5,
+          "vo": "सिंपल एमवीपी, तीन से पाँच हफ़्ते।"
         },
         {
           "title": "Business app",
           "sub": "Payments, notifications, admin\n6–10 weeks",
-          "dur": 3.5
+          "dur": 3.5,
+          "vo": "बिज़नेस ऐप, पेमेंट और एडमिन के साथ, छह से दस हफ़्ते।"
         },
         {
           "title": "Platform",
           "sub": "Multi-role, realtime, chat\n3–5 months",
-          "dur": 3.5
+          "dur": 3.5,
+          "vo": "बड़ा प्लेटफ़ॉर्म, रियलटाइम और चैट के साथ, तीन से पाँच महीने।"
         },
         {
           "title": "Exact quote?",
           "sub": "Features DM karo —\n24 ghante mein estimate",
           "dur": 3,
-          "cta": true
+          "cta": true,
+          "vo": "एग्ज़ैक्ट टाइम चाहिए? फ़ीचर्स डीएम करो।"
         }
       ]
     },
@@ -1053,25 +1118,29 @@
         {
           "title": "Bundle bada\nho gaya?",
           "sub": "1 line fix 👇",
-          "dur": 2.5
+          "dur": 2.5,
+          "vo": "बंडल बड़ा हो गया? एक लाइन का फ़िक्स।"
         },
         {
           "title": "Problem",
           "code": "import Chart from './Chart'; // 300KB\n\nexport default function Page() {\n  return <Chart data={d} />;\n}",
           "sub": "First load mein chart ka pura JS",
-          "dur": 4.5
+          "dur": 4.5,
+          "vo": "पहले लोड में ही चार्ट का पूरा जावास्क्रिप्ट आ जाता है।"
         },
         {
           "title": "Fix",
           "code": "const Chart = dynamic(\n  () => import('./Chart'),\n  { ssr: false, loading: () => <Skeleton/> }\n);",
           "sub": "Load jab dikhe",
-          "dur": 4.5
+          "dur": 4.5,
+          "vo": "डायनामिक इम्पोर्ट करो, जब दिखे तभी लोड हो।"
         },
         {
           "title": "Maps, editors,\ncharts — sab aise",
           "sub": "Save 📌",
           "dur": 3,
-          "cta": true
+          "cta": true,
+          "vo": "मैप, एडिटर, चार्ट, सब ऐसे ही लोड करो। सेव कर लो।"
         }
       ]
     }

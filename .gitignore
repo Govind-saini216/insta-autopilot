@@ -3,3 +3,4 @@ out/
 .env
 assets/fonts/.cache/
 .cache/
+models/
