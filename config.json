@@ -53,6 +53,6 @@
   },
   "stories": {
     "enabled": false,
-    "note": "Stories need an Instagram BUSINESS account (API limit). Post days: teaser story. Tue/Thu/Sat: tip story."
+    "note": "enabled=false only turns off the old post-teaser story. Daily 3D stories come from bank.igStories via the 10:30 AM cron (ONLY=story). Instagram API stories need a BUSINESS account."
   }
 }

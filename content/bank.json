@@ -1475,5 +1475,213 @@
         }
       ]
     }
+  ],
+  "igStories": [
+    {
+      "id": "g01_google",
+      "scene": {
+        "type": "ask",
+        "who": "robo",
+        "bg": "#1b2547",
+        "q": "Aapka business\nGoogle pe dikhta hai?",
+        "reply": "Haan / Nahi — reply karo",
+        "cap": "Sach batana, *main help karunga*"
+      }
+    },
+    {
+      "id": "g02_freetools",
+      "scene": {
+        "type": "cards",
+        "speaker": "robo",
+        "title": "TIP",
+        "bg": "#14304a",
+        "cards": [
+          {
+            "t": "Google profile",
+            "icon": "pin"
+          },
+          {
+            "t": "WhatsApp Business",
+            "icon": "chat"
+          },
+          {
+            "t": "Price list photo",
+            "icon": "star"
+          }
+        ],
+        "cap": "Website se pehle *ye 3 free* kaam"
+      }
+    },
+    {
+      "id": "g03_learning",
+      "scene": {
+        "type": "ask",
+        "set": "desk",
+        "who": "dev",
+        "q": "React ya React Native —\naap kya seekh rahe ho?",
+        "cap": "Reply karo, *tips bhejunga*"
+      }
+    },
+    {
+      "id": "g04_debounce",
+      "scene": {
+        "type": "code",
+        "who": "dev",
+        "title": "Search debounce",
+        "good": "const q = useDebounce(text, 300);\nuseEffect(() => {\n  if (q) search(q);\n}, [q]);",
+        "cap": "Har key pe API call *mat karo*"
+      }
+    },
+    {
+      "id": "g05_clinicask",
+      "scene": {
+        "type": "ask",
+        "set": "clinic",
+        "who": "doctor",
+        "sign": "सेहत क्लिनिक",
+        "color": "#0e7490",
+        "q": "Aapke clinic mein\nappointment kaise hota hai?",
+        "reply": "Phone / Online — reply",
+        "cap": "Online booking *setup* chahiye?"
+      }
+    },
+    {
+      "id": "g06_appfirst",
+      "scene": {
+        "type": "cards",
+        "speaker": "robo",
+        "title": "APP?",
+        "bg": "#2a1f3d",
+        "cards": [
+          {
+            "t": "Idea likho",
+            "icon": "star"
+          },
+          {
+            "t": "MVP features chuno",
+            "icon": "bolt"
+          },
+          {
+            "t": "Developer se baat",
+            "icon": "chat"
+          }
+        ],
+        "cap": "App banwane se *pehle* ye karo"
+      }
+    },
+    {
+      "id": "g07_appidea",
+      "scene": {
+        "type": "ask",
+        "who": "robo",
+        "bg": "#3d1f12",
+        "label": "AAPKA IDEA",
+        "q": "Aapke business ke liye\nkaunsa app chahiye?",
+        "reply": "Idea DM karo",
+        "cap": "Main batata hoon *kaise banega*"
+      }
+    },
+    {
+      "id": "g08_flatlist",
+      "scene": {
+        "type": "code",
+        "who": "dev",
+        "title": "Smooth lists",
+        "good": "<FlatList\n  data={items}\n  keyExtractor={(i) => i.id}\n  renderItem={Row}\n/>",
+        "cap": "Lambi list = *FlatList*, map nahi"
+      }
+    },
+    {
+      "id": "g09_kirana",
+      "scene": {
+        "type": "ask",
+        "set": "shop",
+        "who": "sharma",
+        "sign": "गुप्ता किराना",
+        "q": "Customer aapko\nkaise dhoondhte hain?",
+        "reply": "Reply karo",
+        "cap": "Dukaan *online* laani hai?"
+      }
+    },
+    {
+      "id": "g10_speed",
+      "scene": {
+        "type": "cards",
+        "speaker": "robo",
+        "title": "SPEED",
+        "bg": "#1f2937",
+        "cards": [
+          {
+            "t": "Images compress",
+            "icon": "web"
+          },
+          {
+            "t": "Lazy loading",
+            "icon": "bolt"
+          },
+          {
+            "t": "Fast hosting",
+            "icon": "clock"
+          }
+        ],
+        "cap": "Slow website = *customer gone*"
+      }
+    },
+    {
+      "id": "g11_orderpain",
+      "scene": {
+        "type": "ask",
+        "set": "home",
+        "who": "priya",
+        "q": "Online order karte waqt\nsabse badi dikkat?",
+        "reply": "Reply karo",
+        "cap": "Aapka jawab = *agli reel*"
+      }
+    },
+    {
+      "id": "g12_reminder",
+      "scene": {
+        "type": "notify",
+        "set": "clinic",
+        "who": "doctor",
+        "sign": "सेहत क्लिनिक",
+        "expr": "happy",
+        "cloud": false,
+        "title": "Reminder sent",
+        "sub": "Kal 10:30 AM appointment",
+        "color": "#16a34a",
+        "cap": "Auto reminder = *kam no-show*"
+      }
+    },
+    {
+      "id": "g13_menu",
+      "scene": {
+        "type": "chat",
+        "set": "shop",
+        "who": "sharma",
+        "sign": "राजू ढाबा",
+        "header": "Raju Dhaba · Orders",
+        "msgs": [
+          "2 Dal Makhani",
+          "4 Butter Roti",
+          "1 Paneer Tikka",
+          "2 Lassi"
+        ],
+        "coins": false,
+        "cap": "Demo: *WhatsApp order* flow"
+      }
+    },
+    {
+      "id": "g14_audit",
+      "scene": {
+        "type": "ask",
+        "who": "robo",
+        "bg": "#ff4d6d",
+        "label": "FREE CHECK",
+        "q": "Apni website ka\nquick review chahiye?",
+        "reply": "DM karo 'AUDIT'",
+        "cap": "Main *3 improvements* bataunga"
+      }
+    }
   ]
 }

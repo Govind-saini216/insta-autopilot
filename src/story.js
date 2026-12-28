@@ -62,9 +62,32 @@ export async function renderStoryReel(story, outDir, { log = console.log } = {})
   return { mp4, cover };
 }
 
+// Single 3D frame for an Instagram story (no voice). item = {id, scene:{type,...,cap}}
+export async function renderStoryStill(item, outDir) {
+  fs.mkdirSync(outDir, { recursive: true });
+  const work = path.join(outDir, `${item.id}_work`); fs.mkdirSync(work, { recursive: true });
+  const sf = path.join(work, "story.json"), tf = path.join(work, "timing.json");
+  fs.writeFileSync(sf, JSON.stringify({ id: item.id, keyword: item.keyword, sign: item.sign, scenes: [item.scene] }));
+  fs.writeFileSync(tf, JSON.stringify({ durs: [4], spans: [[0, 0.6]], env: [0], fps: 15, total: 4 }));
+  const { chromium } = await import("playwright-core");
+  const srv = await serve(); const rel = (p) => "/" + path.relative(ROOT, p).split(path.sep).join("/");
+  const browser = await chromium.launch({ executablePath: chromePath(), args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--no-sandbox"] });
+  const file = path.join(outDir, `${item.id}.jpg`);
+  try {
+    const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+    await page.goto(`http://127.0.0.1:${srv.address().port}/story/index.html?s=${encodeURIComponent(rel(sf))}&t=${encodeURIComponent(rel(tf))}`);
+    await page.waitForFunction("window.__ready === true", null, { timeout: 120000 });
+    await page.evaluate("window.__frame(" + (item.at ?? 3.2) + ")");
+    await page.screenshot({ path: file, type: "jpeg", quality: 92 });
+  } finally { await browser.close(); srv.close(); fs.rmSync(work, { recursive: true, force: true }); }
+  return file;
+}
+
 // CLI: node src/story.js <id>   (renders bank.stories[id] to out/preview)
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const bank = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "bank.json"), "utf8"));
-  const s = (bank.stories || []).find((x) => x.id === process.argv[2]) || (bank.stories || [])[0];
-  renderStoryReel(s, path.join(ROOT, "out", "preview")).then((r) => console.log(r)).catch((e) => { console.error(e); process.exit(1); });
+  const st = (bank.igStories || []).find((x) => x.id === process.argv[2]);
+  if (st) renderStoryStill(st, path.join(ROOT, "out", "preview")).then((r) => console.log(r)).catch((e) => { console.error(e); process.exit(1); });
+  const s = st ? null : (bank.stories || []).find((x) => x.id === process.argv[2]) || (bank.stories || [])[0];
+  if (s) renderStoryReel(s, path.join(ROOT, "out", "preview")).then((r) => console.log(r)).catch((e) => { console.error(e); process.exit(1); });
 }

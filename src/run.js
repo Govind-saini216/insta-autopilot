@@ -144,27 +144,34 @@ async function main() {
 
 // Tue/Thu/Sat: one "tip of the day" story made from a code slide of an already-published post.
 async function storyOnly(bank, state) {
-  const published = bank.posts.slice(0, Math.max(1, Math.min(state.postIdx, bank.posts.length)));
-  const tips = published.flatMap((p) => p.slides.slice(1).filter((sl) => sl.code || sl.body).map((sl) => ({ p, sl })));
-  const i = (state.storyIdx || 0) % tips.length;
-  const { p, sl } = tips[i];
+  // Daily Instagram story: its own content (bank.igStories), separate from posts and reels.
+  const list = bank.igStories || [];
+  if (!list.length) { log("no igStories in bank — nothing to do"); return; }
+  state.igStoryIdx ??= 0;
+  if (state.igStoryIdx >= list.length) { state.igStoryIdx = 0; log("igStories cycled"); }
+  const item = list[state.igStoryIdx];
   const day = new Date().toISOString().slice(0, 10);
   const relDir = path.posix.join("media", day);
-  const file = await renderStory({
-    id: `${p.id}_tip${i}`, kicker: "TIP OF THE DAY", title: sl.title.replace(/\n/g, " "),
-    code: sl.code, sub: sl.code ? undefined : sl.body, cta: "Poora post profile par ↑",
-  }, path.join(ROOT, relDir));
-  log("rendered tip story from", p.id);
+  const { renderStoryStill } = await import("./story.js");
+  const file = await renderStoryStill(item, path.join(ROOT, relDir));
+  log("rendered 3D story", item.id);
   if (DRY) { log("DRY RUN — story not published"); return; }
   const me = await whoAmI();
   log(`publishing story as @${me.username} (${me.account_type})`);
-  const sha = gitCommitPush(`story ${day}: ${p.id}`, [relDir]);
+  const sha = gitCommitPush(`story ${day}: ${item.id}`, [relDir]);
   const imageUrl = `${mediaBaseUrl(sha)}/${path.relative(ROOT, file).split(path.sep).join("/")}`;
-  const id = await publishStory({ imageUrl });
-  log("story published", id);
-  state.storyIdx = (state.storyIdx || 0) + 1;
-  fs.writeFileSync(STATE, JSON.stringify(state, null, 2));
-  gitCommitPush(`state ${day} story`, ["state.json"]);
+  try {
+    const id = await publishStory({ imageUrl });
+    log("story published", id);
+    state.igStoryIdx++;
+    state.history.push({ day, story: id, storyId: item.id });
+    fs.writeFileSync(STATE, JSON.stringify(state, null, 2));
+    gitCommitPush(`state ${day} story`, ["state.json"]);
+  } catch (e) {
+    log("⚠️ story not published:", e.message);
+    if (/not an Instagram Business|code\W+10\b/i.test(e.message)) log("👉 Instagram API stories need a BUSINESS account: Instagram app → Settings → Account type and tools → Switch to business account");
+    else throw e;
+  }
   await keepTokenAlive();
 }
 
