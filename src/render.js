@@ -309,6 +309,7 @@ function buildAudio(item, outDir) {
 export async function renderReel(item, outDir, { fps = 24 } = {}) {
   fs.mkdirSync(outDir, { recursive: true });
   const audio = buildAudio(item, outDir);
+  console.log(audio ? `reel audio: voice=${audio.voice} length=${audio.durs.reduce((a, b) => a + b, 0).toFixed(1)}s` : "reel audio: silent");
   if (audio) item = { ...item, scenes: item.scenes.map((sc, i) => ({ ...sc, dur: audio.durs[i] ?? sc.dur })) };
   const frameDir = path.join(outDir, `${item.id}_frames`);
   fs.rmSync(frameDir, { recursive: true, force: true });
