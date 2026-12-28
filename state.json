@@ -1,1 +1,13 @@
-{ "postIdx": 0, "reelIdx": 0, "history": [] }
+{
+  "postIdx": 1,
+  "reelIdx": 1,
+  "history": [
+    {
+      "day": "2026-12-28",
+      "post": "18139124146666941",
+      "reel": "18066253106547304",
+      "postId": "p01",
+      "reelId": "r01"
+    }
+  ]
+}
