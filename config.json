@@ -4,22 +4,22 @@
     "handle": "@govindbuildsapps",
     "tagline": "React · React Native · Node — Full-stack Developer",
     "cta": "DM 'APP' to build yours 📩",
-    "accent": "#22d3ee",
-    "accent2": "#a78bfa",
-    "bg": "#0b1020",
-    "card": "#121a33",
+    "accent": "#ff4d6d",
+    "accent2": "#ff8fa3",
+    "bg": "#120a0d",
+    "card": "#1e0f15",
     "text": "#f3f4f6",
-    "muted": "#9ca3af"
+    "muted": "#a3959a"
   },
   "schedule": {
     "timezone": "Asia/Kolkata",
     "days": [
       "Mon",
       "Wed",
-      "Fri",
-      "Sun"
+      "Fri"
     ],
-    "postHourIST": 19
+    "postHourIST": 13,
+    "note": "Automation posts carousels only; reels are made by hand."
   },
   "hashtags": {
     "always": [
@@ -56,7 +56,7 @@
     ]
   },
   "stories": {
-    "enabled": true,
+    "enabled": false,
     "note": "Stories need an Instagram BUSINESS account (API limit). Post days: teaser story. Tue/Thu/Sat: tip story."
   }
 }

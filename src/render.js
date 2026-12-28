@@ -156,7 +156,7 @@ export function slideSVG(slide, idx, total) {
   if (slide.cta) {
     const cy = Math.max(y + offset + 40, H - 330);
     body += `<rect x="${X}" y="${cy}" width="${CW}" height="110" rx="26" fill="url(#acc)"/>
-      <text x="${W / 2}" y="${cy + 70}" font-family="Inter" font-size="36" font-weight="800" fill="#0b1020" text-anchor="middle">${esc(B.cta)}</text>`;
+      <text x="${W / 2}" y="${cy + 70}" font-family="Inter" font-size="36" font-weight="800" fill="#ffffff" text-anchor="middle">${esc(B.cta)}</text>`;
   }
   if (isCover) {
     body += `<rect x="${W - 80 - 230}" y="${H - 300}" width="230" height="78" rx="39" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.15"/>
@@ -201,7 +201,7 @@ export function reelSVG(scene, progress /*0..1 in scene*/, sceneIdx, total, glob
   if (scene.cta) {
     const cy = Math.max(y + voff + 60, 1380);
     body += `<rect x="${X}" y="${cy}" width="${CW}" height="120" rx="30" fill="url(#acc)"/>
-      <text x="${W / 2}" y="${cy + 77}" font-family="Inter" font-size="40" font-weight="800" fill="#0b1020" text-anchor="middle">${esc(B.cta)}</text>`;
+      <text x="${W / 2}" y="${cy + 77}" font-family="Inter" font-size="40" font-weight="800" fill="#ffffff" text-anchor="middle">${esc(B.cta)}</text>`;
   }
   // progress bar (top), like story segments
   const segW = (CW - (total - 1) * 12) / total;
@@ -212,7 +212,7 @@ export function reelSVG(scene, progress /*0..1 in scene*/, sceneIdx, total, glob
             <rect x="${X + i * (segW + 12)}" y="200" width="${fillW}" height="8" rx="4" fill="url(#acc)"/>`;
   }
   const head = `<circle cx="${X + 34}" cy="300" r="34" fill="url(#acc)"/>
-    <text x="${X + 34}" y="312" font-family="Inter" font-size="30" font-weight="800" fill="#0b1020" text-anchor="middle">${esc((B.name || "D")[0])}</text>
+    <text x="${X + 34}" y="312" font-family="Inter" font-size="30" font-weight="800" fill="#ffffff" text-anchor="middle">${esc((B.name || "D")[0])}</text>
     <text x="${X + 90}" y="294" font-family="Inter" font-size="30" font-weight="700" fill="${B.text}">${esc(B.handle)}</text>
     <text x="${X + 90}" y="330" font-family="Inter" font-size="24" fill="${B.muted}">${esc(B.tagline)}</text>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${background(W, H)}${bar}${head}
@@ -251,7 +251,7 @@ export function storySVG(story) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${background(W, H)}
     <g transform="translate(0 ${off})">${body}</g>
     <rect x="${X}" y="1440" width="${CW}" height="120" rx="30" fill="url(#acc)"/>
-    <text x="${W / 2}" y="1517" font-family="Inter" font-size="40" font-weight="800" fill="#0b1020" text-anchor="middle">${esc(cta)}</text>
+    <text x="${W / 2}" y="1517" font-family="Inter" font-size="40" font-weight="800" fill="#ffffff" text-anchor="middle">${esc(cta)}</text>
     <text x="${W / 2}" y="1620" font-family="Inter" font-size="32" font-weight="700" fill="${B.text}" text-anchor="middle">${esc(B.handle)}</text></svg>`;
 }
 
