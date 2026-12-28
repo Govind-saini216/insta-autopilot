@@ -5,6 +5,7 @@ import path from "node:path";
 import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { renderPost, renderReel, renderStory, renderTeaserStory } from "./render.js";
+import { renderStoryReel } from "./story.js";
 import { publishCarousel, publishReel, publishStory, publishLimit, linkedInstagramAccounts, accountSummary, refreshToken, whoAmI } from "./publish.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -73,26 +74,37 @@ async function main() {
   if (ONLY === "story") return storyOnly(bank, state);
 
   const post = bank.posts[state.postIdx];
-  const reel = bank.reels[state.reelIdx];
+  // Reel slot: next unused 3D story reel (bank.stories) first; old text reels only when stories run out.
+  state.storyIdx ??= 0;
+  const story = (bank.stories || [])[state.storyIdx] || null;
+  const reel = story || bank.reels[state.reelIdx];
   const day = new Date().toISOString().slice(0, 10);
   const relDir = path.posix.join("media", day);
   const outDir = path.join(ROOT, relDir);
 
   const postFiles = ONLY !== "reel" ? await renderPost(post, outDir) : [];
-  const reelFile = ONLY !== "post" ? await renderReel(reel, outDir) : null;
-  const coverFile = reelFile ? await (async () => {
+  let reelFile = null, coverFile = null;
+  if (ONLY !== "post" && story && process.env.STORY_REELS !== "off") {
+    try { ({ mp4: reelFile, cover: coverFile } = await renderStoryReel(story, outDir, { log })); }
+    catch (e) { log("⚠️ 3D story render failed, using text reel instead:", e.message); }
+  }
+  const textReel = reelFile ? null : bank.reels[state.reelIdx];
+  if (!reelFile && ONLY !== "post") reelFile = await renderReel(textReel, outDir);
+  const reelItem = textReel || story;
+  if (reelFile && !coverFile) coverFile = await (async () => {
+    const reel = textReel;
     // cover = first frame-ish: render scene 0 fully faded in
     const { reelSVG } = await import("./render.js");
     const sharp = (await import("sharp")).default;
     const f = path.join(outDir, `${reel.id}_cover.jpg`);
     await sharp(Buffer.from(reelSVG(reel.scenes[0], 1, 0, reel.scenes.length, 0))).jpeg({ quality: 90 }).toFile(f);
     return f;
-  })() : null;
+  })();
   const teaserFile = STORIES && postFiles.length ? await renderTeaserStory(post, postFiles[0], outDir) : null;
   log("rendered", postFiles.length, "slides", reelFile ? "+ reel" : "", teaserFile ? "+ story" : "");
 
   if (DRY) {
-    log("DRY RUN — not publishing.\nPost caption:\n" + captionFor(post) + "\n\nReel caption:\n" + captionFor(reel));
+    log("DRY RUN — not publishing.\nPost caption:\n" + captionFor(post) + "\n\nReel caption:\n" + captionFor(reelItem || reel));
     return;
   }
 
@@ -100,7 +112,7 @@ async function main() {
   log(`publishing as @${me.username} (${me.account_type})`);
 
   // 1) push media so Instagram can fetch it over public URLs
-  const sha = gitCommitPush(`media ${day}: ${post.id} ${reel.id}`, [relDir]);
+  const sha = gitCommitPush(`media ${day}: ${post.id} ${reelItem?.id || "-"}`, [relDir]);
   const base = mediaBaseUrl(sha);
   const url = (abs) => `${base}/${path.relative(ROOT, abs).split(path.sep).join("/")}`;
 
@@ -112,9 +124,9 @@ async function main() {
     state.postIdx++;
   }
   if (reelFile) {
-    result.reel = await publishReel({ videoUrl: url(reelFile), coverUrl: url(coverFile), caption: captionFor(reel) });
+    result.reel = await publishReel({ videoUrl: url(reelFile), coverUrl: url(coverFile), caption: captionFor(reelItem) });
     log("reel published", result.reel);
-    state.reelIdx++;
+    if (textReel) state.reelIdx++; else state.storyIdx++;
   }
 
   if (teaserFile) {
@@ -123,7 +135,7 @@ async function main() {
   }
 
   // 3) remember progress
-  state.history.push({ ...result, postId: post.id, reelId: reel.id });
+  state.history.push({ ...result, postId: post.id, reelId: reelItem?.id });
   fs.writeFileSync(STATE, JSON.stringify(state, null, 2));
   gitCommitPush(`state ${day}`, ["state.json"]);
 

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>3D story reel</title>
+<script type="importmap">
+{ "imports": { "three": "./../node_modules/three/build/three.module.js", "three/addons/": "./../node_modules/three/examples/jsm/" } }
+</script>
+<style>
+@font-face{font-family:B;font-weight:800;src:url(../node_modules/@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20B9,U+2605,U+2713,U+2717}
+@font-face{font-family:B;font-weight:800;src:url(../node_modules/@fontsource/baloo-2/files/baloo-2-devanagari-800-normal.woff2);unicode-range:U+0900-097F,U+200C-200D,U+20B9}
+@font-face{font-family:B;font-weight:700;src:url(../node_modules/@fontsource/baloo-2/files/baloo-2-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2605,U+2713}
+@font-face{font-family:B;font-weight:700;src:url(../node_modules/@fontsource/baloo-2/files/baloo-2-devanagari-700-normal.woff2);unicode-range:U+0900-097F}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:B,sans-serif}
+canvas#gl{position:absolute;inset:0;width:1080px;height:1920px}
+#ov{position:absolute;inset:0}
+#vig{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 45%,transparent 55%,#0007 100%);pointer-events:none}
+#cap{position:absolute;left:50px;right:50px;top:1520px;text-align:center;font-weight:800;font-size:80px;line-height:1.12;color:#fff;
+  text-shadow:0 5px 0 #000,0 -3px 0 #000,4px 0 0 #000,-4px 0 0 #000,4px 4px 0 #000,-4px 4px 0 #000,4px -3px 0 #000,-4px -3px 0 #000,0 10px 30px #0008}
+#cap span{opacity:0;display:inline-block;margin:0 8px;transform:translateY(10px)}
+#cap span.on{opacity:1;transform:none}
+#cap span.hl{color:#ffd21f}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#handle{position:absolute;left:0;right:0;top:1846px;text-align:center;color:#ffffffc0;font-weight:700;font-size:34px;text-shadow:0 2px 6px #000}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="vig"></div>
+<svg id="ov" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="cap"></div>
+<div id="flash"></div>
+<div id="handle">@govindbuildsapps</div>
+<script type="module" src="./engine.js"></script>
+</body>
+</html>

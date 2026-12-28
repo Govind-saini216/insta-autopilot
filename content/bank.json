@@ -1144,5 +1144,336 @@
         }
       ]
     }
+  ],
+  "stories": [
+    {
+      "id": "s01_dukaan",
+      "keyword": "DUKAAN",
+      "sign": "शर्मा स्वीट्स",
+      "caption": "Sharma ji ki dukaan pe customer kyun nahi aa rahe the? 🍬\n\nAaj log pehle phone pe dhoondhte hain — aur jo Google/online pe nahi dikhta, uska order dusri dukaan le jaati hai.\n\nFix sirf 3 cheezein: Google pe dukaan, chhoti website, WhatsApp order button.\n\nAapki dukaan bhi online laani hai? Comment karo \"DUKAAN\" 👇",
+      "scenes": [
+        {
+          "type": "talk",
+          "set": "shop",
+          "who": "sharma",
+          "speaker": "sharma",
+          "mood": "red",
+          "expr": "worried",
+          "big": "0 ग्राहक",
+          "vo": "आज मेरी दुकान पर, एक भी ग्राहक नहीं आया।",
+          "cap": "Aaj meri dukaan pe *ek bhi* customer nahi aaya"
+        },
+        {
+          "type": "search",
+          "who": "priya",
+          "speaker": "none",
+          "query": "mithai near me",
+          "vo": "क्योंकि प्रिया ने फ़ोन पर ढूँढा, मिठाई मेरे पास।",
+          "cap": "Kyunki Priya ne phone pe dhoondha *mithai near me*"
+        },
+        {
+          "type": "results",
+          "speaker": "none",
+          "query": "mithai near me",
+          "missing": "Sharma Sweets?",
+          "vo": "और लिस्ट में शर्मा जी की दुकान, कहीं थी ही नहीं।",
+          "cap": "List mein Sharma ji ki dukaan *thi hi nahi*"
+        },
+        {
+          "type": "notify",
+          "set": "shop",
+          "who": "sharma",
+          "speaker": "sharma",
+          "title": "Order cancelled",
+          "sub": "Customer went to another shop",
+          "color": "#e11d48",
+          "vo": "ऑर्डर फिर से, दूसरी दुकान पर चला गया।",
+          "cap": "Order phir se *dusri dukaan* pe chala gaya"
+        },
+        {
+          "type": "cards",
+          "speaker": "robo",
+          "title": "FIX",
+          "cards": [
+            {
+              "t": "Google pe dukaan",
+              "icon": "pin"
+            },
+            {
+              "t": "Chhoti website",
+              "icon": "web"
+            },
+            {
+              "t": "WhatsApp order",
+              "icon": "chat"
+            }
+          ],
+          "vo": "हल सिर्फ़ तीन चीज़ें। गूगल पर दुकान, एक छोटी वेबसाइट, और व्हाट्सऐप ऑर्डर बटन।",
+          "cap": "Fix = *3 cheezein*"
+        },
+        {
+          "type": "chat",
+          "set": "shop",
+          "who": "sharma",
+          "speaker": "sharma",
+          "header": "Sharma Sweets · Orders",
+          "msgs": [
+            "1 kg Kaju Katli",
+            "2 box Laddu",
+            "Rasmalai x 4",
+            "Gulab Jamun 1 kg"
+          ],
+          "vo": "अब ऑर्डर सीधा मेरे व्हाट्सऐप पर आते हैं!",
+          "cap": "Ab order seedha *mere WhatsApp* pe"
+        },
+        {
+          "type": "cta",
+          "who": "sharma",
+          "speaker": "robo",
+          "keyword": "DUKAAN",
+          "vo": "आपकी दुकान भी ऑनलाइन लानी है? कमेंट करो, दुकान।",
+          "cap": "Comment karo *DUKAAN*"
+        }
+      ]
+    },
+    {
+      "id": "s02_clinic",
+      "keyword": "CLINIC",
+      "sign": "सेहत क्लिनिक",
+      "caption": "Clinic mein phone bajta rehta hai, line lambi… aur patient phir bhi wait se pareshaan 😓\n\nSimple system: online appointment page + WhatsApp reminder + Google profile. Reception ka load kam, patient khush.\n\nAapke clinic ke liye aisa setup chahiye? Comment karo \"CLINIC\" 👇",
+      "scenes": [
+        {
+          "type": "talk",
+          "set": "clinic",
+          "who": "doctor",
+          "speaker": "doctor",
+          "mood": "red",
+          "expr": "worried",
+          "big": "Full Rush",
+          "vo": "सुबह से फ़ोन बज रहा है, और लाइन ख़त्म ही नहीं होती।",
+          "cap": "Subah se phone baj raha hai, *line khatam hi nahi* hoti"
+        },
+        {
+          "type": "notify",
+          "set": "clinic",
+          "who": "doctor",
+          "speaker": "doctor",
+          "title": "12 missed calls",
+          "sub": "Appointment ke liye",
+          "color": "#e11d48",
+          "vo": "बारह मिस्ड कॉल, सब अपॉइंटमेंट के लिए।",
+          "cap": "*12 missed calls* — sab appointment ke liye"
+        },
+        {
+          "type": "search",
+          "who": "priya",
+          "speaker": "none",
+          "query": "skin doctor near me",
+          "vo": "उधर प्रिया ने ढूँढा, डॉक्टर मेरे पास, और ऑनलाइन बुकिंग वाला क्लिनिक चुन लिया।",
+          "cap": "Priya ne *online booking* wala clinic chun liya"
+        },
+        {
+          "type": "cards",
+          "speaker": "robo",
+          "title": "FIX",
+          "bg": "#0e4d5c",
+          "cards": [
+            {
+              "t": "Online booking",
+              "icon": "clock"
+            },
+            {
+              "t": "WhatsApp reminder",
+              "icon": "chat"
+            },
+            {
+              "t": "Google profile",
+              "icon": "pin"
+            }
+          ],
+          "vo": "हल आसान है। ऑनलाइन बुकिंग पेज, व्हाट्सऐप रिमाइंडर, और गूगल प्रोफ़ाइल।",
+          "cap": "Fix = *3 simple cheezein*"
+        },
+        {
+          "type": "chat",
+          "set": "clinic",
+          "who": "doctor",
+          "speaker": "doctor",
+          "header": "Clinic · Appointments",
+          "label": "Booked ✓",
+          "msgs": [
+            "Kal 10:30 AM",
+            "Kal 11:00 AM",
+            "Kal 12:15 PM",
+            "Parso 5:00 PM"
+          ],
+          "coins": false,
+          "vo": "अब अपॉइंटमेंट ख़ुद बुक हो जाते हैं, और रिमाइंडर भी चला जाता है।",
+          "cap": "Ab appointment *khud book* ho jaate hain"
+        },
+        {
+          "type": "cta",
+          "who": "doctor",
+          "speaker": "robo",
+          "keyword": "CLINIC",
+          "bg": "#7cc0d8",
+          "sub": "Free demo dikhaunga",
+          "vo": "अपने क्लिनिक के लिए ऐसा सिस्टम चाहिए? कमेंट करो, क्लिनिक।",
+          "cap": "Comment karo *CLINIC*"
+        }
+      ]
+    },
+    {
+      "id": "s03_useeffect",
+      "keyword": "CODE",
+      "caption": "React mein ye useEffect galti bahut log karte hain — aur app baar-baar API call karta rehta hai 🔁\n\nObject ko dependency mein daaloge toh har render pe naya object = effect phir chalega. Primitive value ya useMemo use karo.\n\nAise aur React tips chahiye? Comment karo \"CODE\" 👇",
+      "scenes": [
+        {
+          "type": "talk",
+          "set": "desk",
+          "who": "dev",
+          "speaker": "dev",
+          "mood": "red",
+          "expr": "worried",
+          "big": "API x 100",
+          "vo": "मेरा रिएक्ट ऐप, बार बार एक ही एपीआई कॉल कर रहा था।",
+          "cap": "Mera React app *baar-baar* same API call kar raha tha"
+        },
+        {
+          "type": "code",
+          "who": "dev",
+          "speaker": "dev",
+          "badTitle": "Infinite calls",
+          "goodTitle": "Sirf jab id badle",
+          "bad": "const filters = { id, sort };\n\nuseEffect(() => {\n  fetchData(filters);\n}, [filters]);",
+          "good": "useEffect(() => {\n  fetchData({ id, sort });\n}, [id, sort]);",
+          "vo": "ग़लती यह थी, कि ऑब्जेक्ट को डिपेंडेंसी में डाला। हर रेंडर पर नया ऑब्जेक्ट बनता है।",
+          "cap": "Object dependency = *har render pe naya*"
+        },
+        {
+          "type": "cards",
+          "speaker": "robo",
+          "title": "RULE",
+          "bg": "#2a1f3d",
+          "cards": [
+            {
+              "t": "Primitive deps",
+              "icon": "code"
+            },
+            {
+              "t": "useMemo objects",
+              "icon": "bolt"
+            },
+            {
+              "t": "ESLint hooks rule",
+              "icon": "lock"
+            }
+          ],
+          "vo": "याद रखो तीन बातें। प्रिमिटिव डिपेंडेंसी, ऑब्जेक्ट के लिए यूज़ मेमो, और ईएसलिंट हुक्स रूल।",
+          "cap": "Yaad rakho *3 rules*"
+        },
+        {
+          "type": "talk",
+          "set": "desk",
+          "who": "dev",
+          "speaker": "dev",
+          "expr": "happy",
+          "big": "1 call ✓",
+          "bigColor": "#16a34a",
+          "vo": "अब एपीआई सिर्फ़ तब चलती है, जब सच में ज़रूरत हो।",
+          "cap": "Ab API sirf *zaroorat pe* chalti hai"
+        },
+        {
+          "type": "cta",
+          "who": "dev",
+          "speaker": "robo",
+          "keyword": "CODE",
+          "bg": "#ff4d6d",
+          "sub": "Full snippet DM karunga",
+          "vo": "ऐसी और रिएक्ट टिप्स चाहिए? कमेंट करो, कोड।",
+          "cap": "Comment karo *CODE*"
+        }
+      ]
+    },
+    {
+      "id": "s04_dhaba",
+      "keyword": "MENU",
+      "sign": "राजू ढाबा",
+      "caption": "Har order pe app ko commission… aur regular customer bhi app se hi order kar raha hai 🍛\n\nApna khud ka online menu + WhatsApp order link banao. Regular customers seedha aapse order karein, commission bache.\n\nApne dhabe/restaurant ka online menu chahiye? Comment karo \"MENU\" 👇",
+      "scenes": [
+        {
+          "type": "talk",
+          "set": "shop",
+          "who": "sharma",
+          "speaker": "sharma",
+          "sign": "राजू ढाबा",
+          "mood": "red",
+          "expr": "worried",
+          "big": "Commission!",
+          "vo": "हर ऑर्डर पर, आधा मुनाफ़ा तो कमीशन में चला जाता है।",
+          "cap": "Har order pe munafa *commission* mein chala jaata hai"
+        },
+        {
+          "type": "notify",
+          "set": "shop",
+          "who": "sharma",
+          "speaker": "none",
+          "sign": "राजू ढाबा",
+          "title": "New order via app",
+          "sub": "Wahi regular customer",
+          "color": "#f97316",
+          "vo": "और ऑर्डर देने वाला, वही पुराना रेगुलर ग्राहक है।",
+          "cap": "Order dene wala *wahi regular customer*"
+        },
+        {
+          "type": "cards",
+          "speaker": "robo",
+          "title": "FIX",
+          "bg": "#3d1f12",
+          "cards": [
+            {
+              "t": "Apna online menu",
+              "icon": "web"
+            },
+            {
+              "t": "WhatsApp order link",
+              "icon": "chat"
+            },
+            {
+              "t": "QR on every bill",
+              "icon": "star"
+            }
+          ],
+          "vo": "हल। अपना ऑनलाइन मेन्यू, व्हाट्सऐप ऑर्डर लिंक, और हर बिल पर क्यूआर कोड।",
+          "cap": "Fix = *apna menu, apna order*"
+        },
+        {
+          "type": "chat",
+          "set": "shop",
+          "who": "sharma",
+          "speaker": "sharma",
+          "sign": "राजू ढाबा",
+          "header": "Raju Dhaba · Orders",
+          "msgs": [
+            "2 Dal Makhani",
+            "4 Butter Roti",
+            "1 Paneer Tikka",
+            "2 Lassi"
+          ],
+          "vo": "अब रेगुलर ग्राहक, सीधा मुझसे ऑर्डर करते हैं।",
+          "cap": "Ab regular customer *seedha mujhse* order karte hain"
+        },
+        {
+          "type": "cta",
+          "who": "sharma",
+          "speaker": "robo",
+          "keyword": "MENU",
+          "bg": "#f3b11c",
+          "sub": "Free demo menu banaunga",
+          "vo": "अपने ढाबे का ऑनलाइन मेन्यू चाहिए? कमेंट करो, मेन्यू।",
+          "cap": "Comment karo *MENU*"
+        }
+      ]
+    }
   ]
 }
