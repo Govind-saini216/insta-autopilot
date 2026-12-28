@@ -14,7 +14,7 @@ on:
         type: boolean
         default: false
       only:
-        description: "post | reel | both | story"
+        description: "post | reel | both | story | check (test connection, posts nothing)"
         default: "both"
 
 concurrency: autopilot

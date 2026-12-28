@@ -5,7 +5,7 @@ import path from "node:path";
 import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { renderPost, renderReel, renderStory, renderTeaserStory } from "./render.js";
-import { publishCarousel, publishReel, publishStory, refreshToken, whoAmI } from "./publish.js";
+import { publishCarousel, publishReel, publishStory, publishLimit, refreshToken, whoAmI } from "./publish.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config.json"), "utf8"));
@@ -48,7 +48,15 @@ function gitCommitPush(message, paths) {
   return sh(`git rev-parse HEAD`);
 }
 
+// ONLY=check: verify token + account, publish nothing
+async function check() {
+  const me = await whoAmI();
+  log(`OK: connected as @${me.username} (id ${me.user_id}, ${me.account_type})`);
+  try { log("publishing quota (24h):", JSON.stringify(await publishLimit())); } catch (e) { log("quota check skipped:", e.message); }
+}
+
 async function main() {
+  if (ONLY === "check") return check();
   const bank = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "bank.json"), "utf8"));
   const state = loadState();
 
