@@ -15,7 +15,14 @@
       "reel": null,
       "postId": "p02",
       "reelId": "r02"
+    },
+    {
+      "day": "2026-12-29",
+      "post": null,
+      "reel": "18031957994868854",
+      "postId": "p03",
+      "reelId": "s01_dukaan"
     }
   ],
-  "storyIdx": 0
+  "storyIdx": 1
 }
