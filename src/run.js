@@ -73,6 +73,16 @@ async function main() {
 
   if (ONLY === "story") return storyOnly(bank, state);
 
+  // Once per slot per day (IST), and never at night: protects against late GitHub cron runs
+  // and against the same slot being started twice (GitHub cron + scheduled dispatch).
+  if (!DRY && process.env.FORCE !== "true" && (ONLY === "post" || ONLY === "reel")) {
+    const ist = (d) => new Date(new Date(d).getTime() + 330 * 60000);
+    const today = ist(Date.now()).toISOString().slice(0, 10), hour = ist(Date.now()).getUTCHours();
+    const done = (state.history || []).some((h) => (h.at ? ist(h.at).toISOString().slice(0, 10) : h.day) === today && h[ONLY]);
+    if (done) { log(`skip: today's ${ONLY} is already published (${today} IST)`); return; }
+    if (hour < 9 || hour >= 23) { log(`skip: ${hour}:xx IST is too late/early to post; this slot is dropped`); return; }
+  }
+
   const post = bank.posts[state.postIdx];
   // Reel slot: next unused 3D story reel (bank.stories) first; old text reels only when stories run out.
   state.storyIdx ??= 0;
@@ -135,7 +145,7 @@ async function main() {
   }
 
   // 3) remember progress
-  state.history.push({ ...result, postId: post.id, reelId: reelItem?.id });
+  state.history.push({ ...result, at: new Date().toISOString(), postId: post.id, reelId: reelItem?.id });
   fs.writeFileSync(STATE, JSON.stringify(state, null, 2));
   gitCommitPush(`state ${day}`, ["state.json"]);
 
