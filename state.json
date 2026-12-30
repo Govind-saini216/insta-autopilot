@@ -1,5 +1,5 @@
 {
-  "postIdx": 2,
+  "postIdx": 3,
   "reelIdx": 1,
   "history": [
     {
@@ -22,6 +22,14 @@
       "reel": "18031957994868854",
       "postId": "p03",
       "reelId": "s01_dukaan"
+    },
+    {
+      "day": "2026-12-30",
+      "post": "18034481750876566",
+      "reel": null,
+      "at": "2026-12-30T07:25:41.403Z",
+      "postId": "p03",
+      "reelId": "r02"
     }
   ],
   "storyIdx": 1
