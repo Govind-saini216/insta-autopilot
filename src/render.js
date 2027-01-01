@@ -278,9 +278,81 @@ export async function renderTeaserStory(post, coverFile, outDir) {
   return f;
 }
 
+// v2 carousel slide: bright, bold, matches the 3D reels
+export function slideV2SVG(slide, idx, total, item = {}) {
+  const W = 1080, H = 1350, X = 90, CW = W - 180, acc = slide.color || item.color || "#e11d48";
+  const last = !!slide.cta;
+  const bg = last ? acc : "#fff4dc", ink = last ? "#ffffff" : "#1d1d1d", sub = last ? "#ffffffdd" : "#3b3b3b";
+  let y = 200, body = "";
+  const kicker = slide.kicker || (last ? "AB AAPKI BAARI" : String(idx).padStart(2, "0"));
+  body += `<rect x="${X}" y="${y - 58}" width="${measure(kicker, 30) + 60}" height="70" rx="35" fill="${last ? "#ffffff" : acc}"/>
+    <text x="${X + 30}" y="${y - 12}" font-family="Inter" font-size="30" font-weight="800" fill="${last ? acc : "#fff"}" letter-spacing="2">${esc(kicker)}</text>`;
+  const head = body; body = ""; y = 0;
+  for (const l of wrap(slide.title || "", 88, CW)) { y += 96; body += `<text x="${X}" y="${y}" font-family="Inter" font-size="88" font-weight="900" fill="${ink}">${esc(l)}</text>`; }
+  y += 40;
+  y += 30;
+  if (slide.code) {
+    const cl = String(slide.code).split("\n"), ch = 60 + cl.length * 48;
+    body += `<rect x="${X}" y="${y}" width="${CW}" height="${ch}" rx="28" fill="#0d1117"/>` +
+      cl.map((l, i) => `<text x="${X + 36}" y="${y + 62 + i * 48}" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="32" fill="#e6edf3" xml:space="preserve">${esc(l)}</text>`).join("");
+    y += ch + 50;
+  }
+  if (slide.body) for (const para of String(slide.body).split("\n")) {
+    const bullet = /^[•\-]/.test(para); const txt = para.replace(/^[•\-]\s*/, "");
+    y += 66;
+    wrap(txt, 50, CW - (bullet ? 64 : 0)).forEach((l, k) => {
+      if (k) y += 64;
+      if (bullet && k === 0) body += `<circle cx="${X + 18}" cy="${y - 17}" r="13" fill="${last ? "#ffd21f" : acc}"/>`;
+      body += `<text x="${X + (bullet ? 60 : 0)}" y="${y}" font-family="Inter" font-size="50" font-weight="600" fill="${sub}">${esc(l)}</text>`;
+    });
+    y += 22;
+  }
+  if (slide.tip) {
+    y += 40;
+    const tl = wrap(slide.tip, 38, CW - 80), th = 50 + tl.length * 52;
+    body += `<rect x="${X}" y="${y}" width="${CW}" height="${th}" rx="26" fill="#ffd21f" stroke="#1d1d1d" stroke-width="4"/>` +
+      tl.map((l, i) => `<text x="${X + 40}" y="${y + 66 + i * 52}" font-family="Inter" font-size="38" font-weight="800" fill="#1d1d1d">${esc(l)}</text>`).join("");
+    y += th + 30;
+  }
+  if (last && item.keyword) {
+    y += 80;
+    body += `<g transform="translate(${W / 2} ${y + 95})"><rect x="-400" y="-95" width="800" height="190" rx="48" fill="#ffd21f" stroke="#1d1d1d" stroke-width="6"/>
+      <text x="0" y="-18" text-anchor="middle" font-family="Inter" font-size="46" font-weight="800" fill="#1d1d1d">Comment karo</text>
+      <text x="0" y="60" text-anchor="middle" font-family="Inter" font-size="76" font-weight="900" fill="${acc}">"${esc(item.keyword)}"</text></g>`;
+    y += 190;
+  }
+  const off = 230 + Math.max(0, (H - 160 - 230 - y) / 2);
+  body = head + `<g transform="translate(0 ${Math.round(off)})">${body}</g>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <rect width="${W}" height="${H}" fill="${bg}"/>
+  <circle cx="${W + 60}" cy="-40" r="330" fill="${last ? "#ffffff" : acc}" opacity="${last ? 0.12 : 0.1}"/>
+  <circle cx="-80" cy="${H + 40}" r="260" fill="${last ? "#ffffff" : "#ffd21f"}" opacity="${last ? 0.1 : 0.35}"/>
+  ${body}
+  <line x1="${X}" y1="${H - 120}" x2="${W - X}" y2="${H - 120}" stroke="${ink}" stroke-opacity=".15" stroke-width="2"/>
+  <text x="${X}" y="${H - 66}" font-family="Inter" font-size="30" font-weight="800" fill="${ink}">@govindbuildsapps</text>
+  <text x="${W - X}" y="${H - 66}" text-anchor="end" font-family="Inter" font-size="28" font-weight="700" fill="${ink}" opacity=".7">${last ? "Save + Share karo" : `${idx + 1} / ${total}  ·  Swipe →`}</text>
+</svg>`;
+}
+
 export async function renderPost(item, outDir) {
   fs.mkdirSync(outDir, { recursive: true });
   const files = [];
+  if (item.style === "v2") {
+    for (let i = 0; i < item.slides.length; i++) {
+      const f = path.join(outDir, `${item.id}_${String(i + 1).padStart(2, "0")}.jpg`);
+      if (i === 0 && item.cover && process.env.STORY_REELS !== "off") {
+        try {
+          const { renderStoryStill } = await import("./story.js");
+          await renderStoryStill({ id: `${item.id}_cover3d`, sign: item.cover.sign, scene: { type: "ask", top: 330, gap: 40, reply: "Swipe karo →", cap: "", ...item.cover } },
+            outDir, { clip: { x: 0, y: 226, width: 1080, height: 1350 }, name: path.basename(f) });
+          files.push(f); continue;
+        } catch (e) { console.error("3D cover failed, using flat cover:", e.message); }
+      }
+      await sharp(Buffer.from(slideV2SVG(item.slides[i], i, item.slides.length, item))).jpeg({ quality: 92 }).toFile(f);
+      files.push(f);
+    }
+    return files;
+  }
   for (let i = 0; i < item.slides.length; i++) {
     const svg = slideSVG(item.slides[i], i, item.slides.length);
     const f = path.join(outDir, `${item.id}_${String(i + 1).padStart(2, "0")}.jpg`);

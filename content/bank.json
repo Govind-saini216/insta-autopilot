@@ -155,423 +155,377 @@
       ]
     },
     {
-      "id": "p05",
+      "id": "q01_online2027",
       "type": "carousel",
-      "caption": "Mera full-stack stack 2026 mein — jo main har client project mein use karta hoon 🧰\n\nAapke project ke liye kaunsa stack sahi hai? DM karo, 5 min mein bata dunga.",
+      "style": "v2",
+      "keyword": "2027",
+      "color": "#e11d48",
+      "cover": {
+        "who": "sharma",
+        "set": "shop",
+        "label": "2027 CHECKLIST",
+        "q": "Dukaan online karo\n5 free steps mein",
+        "color": "#e11d48"
+      },
+      "caption": "2027 mein dukaan online karni hai, par kharcha nahi karna? 🛍️\n\nYeh 5 steps bilkul free hain — aaj hi shuru karo.\n\n🔖 Save karo, baad mein kaam aayega\n📲 Apne dukaan wale dost ko bhejo\nComment \"2027\" — setup mein help karunga 👇",
       "slides": [
         {
-          "kicker": "MY STACK",
-          "title": "Jo stack main\nclients ke liye\nuse karta hoon",
-          "body": "Production-tested →"
+          "kicker": "2027 CHECKLIST",
+          "title": "Dukaan online karo 5 free steps mein"
         },
         {
-          "kicker": "WEB",
-          "title": "Next.js + TypeScript",
-          "body": "• App Router, Server Components\n• Tailwind + shadcn/ui\n• TanStack Query for client data"
+          "kicker": "STEP 1",
+          "title": "Google Business Profile",
+          "body": "• Dukaan ka naam, timing, photo\n• Map pe location sahi daalo\n• 'near me' search mein dikhoge",
+          "tip": "Tip: Har hafte 1 nayi photo daalo"
         },
         {
-          "kicker": "MOBILE",
-          "title": "React Native + Expo",
-          "body": "• Expo Router, EAS Build\n• Reanimated for 60fps UI\n• OTA updates — bina store review ke fix"
+          "kicker": "STEP 2",
+          "title": "WhatsApp Business catalog",
+          "body": "• Products + price ki list\n• Auto greeting message\n• Customer seedha order kare"
         },
         {
-          "kicker": "BACKEND",
-          "title": "Node + Postgres",
-          "body": "• Fastify / Next API routes\n• Prisma or Drizzle ORM\n• Supabase jab speed chahiye"
+          "kicker": "STEP 3",
+          "title": "Payment QR + soundbox",
+          "body": "• Counter pe QR lagao\n• Payment aate hi awaaz\n• Screenshot pe bharosa nahi"
         },
         {
-          "kicker": "SHIP",
-          "title": "Vercel · EAS · Railway",
-          "body": "• CI/CD day 1 se\n• Sentry for crashes\n• PostHog for analytics"
+          "kicker": "STEP 4 + 5",
+          "title": "Instagram page + reviews",
+          "body": "• Roz 1 photo/video daalo\n• Khush customer se Google review maango\n• Har review ka reply karo"
         },
         {
-          "kicker": "WHY",
-          "title": "Ek stack, web + mobile\nek hi codebase se",
-          "body": "Client ka paisa bachta hai, maintenance aasan.",
-          "cta": true
+          "cta": true,
+          "title": "Website bhi chahiye?",
+          "body": "Jab ye 5 ho jaayein, agla step chhoti website + online order."
         }
       ]
     },
     {
-      "id": "p06",
+      "id": "q02_scamrules",
       "type": "carousel",
-      "caption": "Aapki website 3 second mein load nahi hoti = 53% visitors chale jaate hain.\n\nYeh 5 fixes main har Next.js project mein karta hoon.\n\nApni site ka free speed report chahiye? DM 'SPEED'.",
+      "style": "v2",
+      "keyword": "SCAM",
+      "color": "#f97316",
+      "cover": {
+        "who": "sharma",
+        "set": "shop",
+        "sign": "गुप्ता किराना",
+        "label": "DUKAANDAAR ALERT",
+        "q": "Payment scam se\nbachne ke 5 rules",
+        "color": "#f97316"
+      },
+      "caption": "Fake payment screenshot, 'galti se zyada bhej diya', QR scan karo… yeh sab scam dukaanon pe bahut hote hain ⚠️\n\n5 rules yaad rakho — aur staff ko bhi batao.\n\n🔖 Save karo\n📲 Har dukaan wale dost ko bhejo, kisi ka paisa bach jayega\nComment \"SCAM\" 👇",
       "slides": [
         {
-          "kicker": "WEB PERF",
-          "title": "Slow website =\nlost customers",
-          "body": "5 fixes jo main pehle din karta hoon →"
+          "kicker": "DUKAANDAAR ALERT",
+          "title": "Payment scam se bachne ke 5 rules"
         },
         {
-          "kicker": "01",
-          "title": "next/image, always",
-          "code": "<Image src={hero} alt=\"\"\n  priority sizes=\"100vw\" />",
-          "body": "Auto WebP/AVIF, lazy load, sized correctly."
+          "kicker": "RULE 1",
+          "title": "Screenshot = payment nahi",
+          "body": "• Screenshot edit ho sakta hai\n• Apna bank app ya soundbox dekho\n• Paisa aaye tabhi saamaan do"
         },
         {
-          "kicker": "02",
-          "title": "Fonts: self-host + swap",
-          "code": "import { Inter } from 'next/font/google';\nconst inter = Inter({ subsets: ['latin'] });",
-          "body": "No layout shift, no render block."
+          "kicker": "RULE 2",
+          "title": "Paisa lene ke liye PIN kabhi nahi",
+          "body": "• UPI PIN sirf paisa BHEJNE ke liye\n• 'Receive' ke naam pe PIN maange = scam"
         },
         {
-          "kicker": "03",
-          "title": "Server Components default",
-          "body": "Client component sirf jahan interaction hai.\n\nJS bundle 40–60% chhota."
+          "kicker": "RULE 3",
+          "title": "Anjaan QR scan mat karo",
+          "body": "• Paisa lene ke liye QR scan nahi karna padta\n• Collect request dhyan se padho"
         },
         {
-          "kicker": "04",
-          "title": "Dynamic import heavy stuff",
-          "code": "const Map = dynamic(() => import('./Map'),\n  { ssr: false });",
-          "body": "Charts, maps, editors — first paint ko block na karein."
+          "kicker": "RULE 4 + 5",
+          "title": "'Zyada bhej diya' wala call",
+          "body": "• Pehle bank app mein check karo\n• Refund sirf usi account mein, jahan se aaya",
+          "tip": "Shaq ho to 1930 (cyber helpline) pe report karo"
         },
         {
-          "kicker": "05",
-          "title": "Cache properly",
-          "body": "fetch() with revalidate\nCDN headers\nISR for content pages",
-          "cta": true
+          "cta": true,
+          "title": "Staff ko bhi dikhao",
+          "body": "Counter pe jo baithta hai, use yeh rules pata hone chahiye."
         }
       ]
     },
     {
-      "id": "p07",
+      "id": "q03_website6",
       "type": "carousel",
-      "caption": "Freelance developer hire karne se pehle yeh 6 sawal zaroor poochho 🧐\n\n(Haan, mujhse bhi 😄)\n\nProject discuss karna hai? DM open hai.",
+      "style": "v2",
+      "keyword": "WEBSITE",
+      "color": "#7c3aed",
+      "cover": {
+        "who": "priya",
+        "set": "shop",
+        "sign": "मेहता बुटीक",
+        "label": "PEHLE PUCHHO",
+        "q": "Website banwane se\npehle 6 sawaal",
+        "color": "#7c3aed"
+      },
+      "caption": "Website banwa rahe ho? Developer se yeh 6 sawaal pehle hi puchh lo 🧐\n\nBaad mein pachhtane se achha, pehle likh ke tay karo.\n\n🔖 Save karo\n📲 Website banwane wale dost ko bhejo\nComment \"WEBSITE\" — checklist PDF DM karunga 👇",
       "slides": [
         {
-          "kicker": "FOR CLIENTS",
-          "title": "Developer hire\nkarne se pehle\n6 sawal",
-          "body": "Paisa bachane wali slides →"
+          "kicker": "PEHLE PUCHHO",
+          "title": "Website banwane se pehle 6 sawaal"
         },
         {
-          "kicker": "Q1",
-          "title": "\"Code kiska hoga?\"",
-          "body": "Answer hona chahiye: aapka. GitHub repo aapke naam par, day 1 se."
+          "kicker": "1 + 2",
+          "title": "Domain aur hosting kiske naam?",
+          "body": "• Domain aapke naam pe ho\n• Hosting ka login aapke paas ho"
         },
         {
-          "kicker": "Q2",
-          "title": "\"Weekly demo doge?\"",
-          "body": "Agar 'end mein dikhaunga' bole — red flag 🚩\nHar hafte working build chahiye."
+          "kicker": "3 + 4",
+          "title": "Kitne changes, kab tak?",
+          "body": "• Kitne revisions included hain\n• Delivery date likh ke tay karo"
         },
         {
-          "kicker": "Q3",
-          "title": "\"Launch ke baad kaun fix karega?\"",
-          "body": "Kitne din ka support, kya covered — pehle likhwa lo."
+          "kicker": "5",
+          "title": "Mobile pe kaisi chalegi?",
+          "body": "• Zyada customer phone se aate hain\n• Phone pe fast khulni chahiye"
         },
         {
-          "kicker": "Q4",
-          "title": "\"Kaunsa stack aur kyun?\"",
-          "body": "Agar explain nahi kar paaye simple words mein, samjha nahi hai."
+          "kicker": "6",
+          "title": "Launch ke baad kaun sambhalega?",
+          "body": "• Updates, backup, security\n• Maintenance ka plan pehle tay karo"
         },
         {
-          "kicker": "Q5 + Q6",
-          "title": "\"Pehle kya banaya?\"\n\"Store par live hai?\"",
-          "body": "Live links maango. Screenshots nahi, live apps.",
-          "cta": true
+          "cta": true,
+          "title": "Sab likh ke rakho",
+          "body": "Yeh 6 baatein agreement ya WhatsApp pe likhwa lo."
         }
       ]
     },
     {
-      "id": "p08",
+      "id": "q04_aicoding",
       "type": "carousel",
-      "caption": "TypeScript mein yeh 4 patterns seekh lo, 90% 'any' khatam 💪\n\nSave + share with your team.",
+      "style": "v2",
+      "keyword": "AI",
+      "color": "#2563eb",
+      "cover": {
+        "who": "dev",
+        "set": "desk",
+        "label": "DEV RULES",
+        "q": "AI se coding karte ho?\nYe 5 rules yaad rakho",
+        "color": "#2563eb"
+      },
+      "caption": "AI se code likhna fast hai 🤖 par bina soche paste kiya to bug bhi fast aate hain.\n\nYeh 5 rules follow karo — AI tumhara helper banega, problem nahi.\n\n🔖 Save karo\n📲 Us dev dost ko bhejo jo sab kuch AI se copy karta hai 😂\nComment \"AI\" 👇",
       "slides": [
         {
-          "kicker": "TYPESCRIPT",
-          "title": "4 patterns jo\n'any' ko khatam\nkar dete hain",
-          "body": "Swipe →"
+          "kicker": "DEV RULES",
+          "title": "AI se coding karte ho? Ye 5 rules yaad rakho"
         },
         {
-          "kicker": "01",
-          "title": "Discriminated unions",
-          "code": "type State =\n  | { status: 'loading' }\n  | { status: 'error'; error: string }\n  | { status: 'ok'; data: User[] };\n\nif (s.status === 'ok') s.data // ✅ typed"
+          "kicker": "RULE 1",
+          "title": "Har line padho, samjho",
+          "body": "• Samajh nahi aaya to merge mat karo\n• AI galat bhi confident lagta hai"
         },
         {
-          "kicker": "02",
-          "title": "satisfies",
-          "code": "const routes = {\n  home: '/',\n  profile: '/me'\n} satisfies Record<string, string>;\n\nroutes.home // literal type preserved"
+          "kicker": "RULE 2",
+          "title": "Secrets paste mat karo",
+          "body": "• API keys, passwords, .env\n• Client ka private data bhi nahi"
         },
         {
-          "kicker": "03",
-          "title": "Generic components",
-          "code": "function List<T>({ items, render }: {\n  items: T[];\n  render: (t: T) => React.ReactNode;\n}) { ... }"
+          "kicker": "RULE 3",
+          "title": "Tests bhi likhwao",
+          "code": "it('adds tax', () => {\n  expect(total(100)).toBe(118);\n});",
+          "body": "Code ke saath test = kam surprise"
         },
         {
-          "kicker": "04",
-          "title": "zod → infer",
-          "code": "const User = z.object({\n  id: z.string(), age: z.number()\n});\ntype User = z.infer<typeof User>;",
-          "body": "Runtime validation + types, ek source.",
-          "cta": true
+          "kicker": "RULE 4 + 5",
+          "title": "Chhota prompt, chhota PR",
+          "body": "• Ek baar mein ek kaam\n• Chhote commits, aasaan review"
+        },
+        {
+          "cta": true,
+          "title": "AI tool hai, skill tumhari",
+          "body": "Jo dev AI sahi se use karega, wahi aage rahega."
         }
       ]
     },
     {
-      "id": "p09",
+      "id": "q05_reviews",
       "type": "carousel",
-      "caption": "Clinic ke liye appointment app kaise banti hai — web + Android + iOS, ek codebase, ~5 hafte ka plan 🩺📱\n\nAapke business ke liye bhi app chahiye? DM 'APP'.",
+      "style": "v2",
+      "keyword": "REVIEW",
+      "color": "#16a34a",
+      "cover": {
+        "who": "sharma",
+        "set": "shop",
+        "sign": "राजू ढाबा",
+        "label": "GOOGLE REVIEWS",
+        "q": "Google reviews badhane\nke 5 aasaan tarike",
+        "color": "#16a34a"
+      },
+      "caption": "Naye customer aane se pehle Google reviews padhte hain ⭐\n\nYeh 5 tarike apnao — bina fake reviews ke, sach mein reviews badhenge.\n\n🔖 Save karo\n📲 Restaurant/dukaan wale dost ko bhejo\nComment \"REVIEW\" — reply templates DM karunga 👇",
       "slides": [
         {
-          "kicker": "APP IDEA",
-          "title": "Clinic appointment\napp — 5 weeks,\n3 platforms",
-          "body": "Main kaise banaunga →"
+          "kicker": "GOOGLE REVIEWS",
+          "title": "Google reviews badhane ke 5 aasaan tarike"
         },
         {
-          "kicker": "PROBLEM",
-          "title": "Receptionist pura din calls par",
-          "body": "Patients ko slot pata nahi, double booking, no reminders."
+          "kicker": "1",
+          "title": "Counter pe review QR",
+          "body": "• Bill ke paas chhota QR stand\n• Scan karo, seedha review page"
         },
         {
-          "kicker": "BUILD",
-          "title": "Expo + Supabase",
-          "body": "• Patient app (RN) + Doctor dashboard (Next.js)\n• Realtime slots via Supabase\n• WhatsApp reminders via API"
+          "kicker": "2",
+          "title": "WhatsApp pe thank you",
+          "body": "• Order ke baad 1 line ka message\n• Saath mein review link"
         },
         {
-          "kicker": "FEATURES",
-          "title": "Kya banega",
-          "body": "✓ Slot booking with live availability\n✓ Reschedule / cancel\n✓ Prescription PDF\n✓ UPI payments"
+          "kicker": "3 + 4",
+          "title": "Har review ka reply",
+          "body": "• Achhe review pe thank you\n• Bure review pe politely sorry + solution"
         },
         {
-          "kicker": "GOAL",
-          "title": "Kam calls,\nkam no-shows",
-          "body": "Doctor ka time bache, patients khush.",
-          "cta": true
+          "kicker": "5",
+          "title": "Fake reviews kabhi nahi",
+          "body": "• Google fake reviews hata deta hai\n• Profile pe action bhi ho sakta hai",
+          "tip": "Sach wale 20 reviews > fake 200"
+        },
+        {
+          "cta": true,
+          "title": "Aaj se shuru karo",
+          "body": "Har din 2 customers se review maango, mahine mein fark dikhega."
         }
       ]
     },
     {
-      "id": "p10",
+      "id": "q06_clientscope",
       "type": "carousel",
-      "caption": "React Native mein 60fps animations ka secret: Reanimated + UI thread 🎯\n\nSmooth app chahiye? Main wahi banata hoon. DM.",
+      "style": "v2",
+      "keyword": "CLIENT",
+      "color": "#e11d48",
+      "cover": {
+        "who": "dev",
+        "set": "desk",
+        "label": "FREELANCER TIP",
+        "q": "Project shuru karne se\npehle ye 5 likh lo",
+        "color": "#e11d48"
+      },
+      "caption": "'Bas ek chhota sa change' se bachna hai? 😅\n\nProject shuru karne se pehle yeh 5 cheezein likh ke client se confirm karo.\n\n🔖 Save karo\n📲 Freelancer dost ko bhejo\nComment \"CLIENT\" — scope template DM karunga 👇",
       "slides": [
         {
-          "kicker": "RN ANIMATION",
-          "title": "Janky animation ka\nilaaj: Reanimated",
-          "body": "JS thread se bahar niklo →"
+          "kicker": "FREELANCER TIP",
+          "title": "Project shuru karne se pehle ye 5 likh lo"
         },
         {
-          "kicker": "WHY",
-          "title": "Animated API JS thread par chalta hai",
-          "body": "JS busy = animation drop.\nReanimated worklets UI thread par chalte hain = always 60fps."
+          "kicker": "1",
+          "title": "Scope: kya banega, kya nahi",
+          "body": "• Features ki list\n• Jo list mein nahi, wo extra"
         },
         {
-          "kicker": "CODE",
-          "title": "Basic shared value",
-          "code": "const x = useSharedValue(0);\nconst style = useAnimatedStyle(() => ({\n  transform: [{ translateX: x.value }]\n}));\nx.value = withSpring(100);"
+          "kicker": "2",
+          "title": "Revisions ki limit",
+          "body": "• Kitne rounds of changes\n• Uske baad extra time/charge"
         },
         {
-          "kicker": "GESTURE",
-          "title": "Drag with Gesture Handler",
-          "code": "const pan = Gesture.Pan()\n  .onUpdate(e => { x.value = e.translationX; })\n  .onEnd(() => { x.value = withSpring(0); });"
+          "kicker": "3 + 4",
+          "title": "Timeline + payment",
+          "body": "• Milestones ke saath dates\n• Advance + har milestone pe payment"
         },
         {
-          "kicker": "TIP",
-          "title": "Layout animations free mein",
-          "code": "<Animated.View\n  entering={FadeInDown}\n  exiting={FadeOut}\n  layout={Layout.springify()} />",
-          "cta": true
+          "kicker": "5",
+          "title": "Content kaun dega?",
+          "body": "• Text, photos, logo\n• Late aaya to deadline bhi aage"
+        },
+        {
+          "cta": true,
+          "title": "Likha hua = safe",
+          "body": "WhatsApp pe bhi likh ke confirm karwa lo, baad mein koi confusion nahi."
         }
       ]
     },
     {
-      "id": "p11",
+      "id": "q07_appcost",
       "type": "carousel",
-      "caption": "MVP banane ka sahi tareeka: pehle 1 feature, phir 10 🎯\n\nBahut saare founders yahin fail hote hain.\n\nApne idea ka MVP scope free mein karwana hai? DM 'MVP'.",
+      "style": "v2",
+      "keyword": "APP",
+      "color": "#0e7490",
+      "cover": {
+        "who": "doctor",
+        "set": "clinic",
+        "label": "APP KA KHARCHA",
+        "q": "App banwane ka kharcha\nkis pe depend karta hai?",
+        "color": "#0e7490"
+      },
+      "caption": "\"App banwane mein kitna lagega?\" — jawab 5 cheezon pe depend karta hai 📱\n\nBina inhe jaane koi bhi price sirf andaza hai.\n\n🔖 Save karo\n📲 App banwane ka soch rahe dost ko bhejo\nComment \"APP\" — apna idea batao, main features ki list bana dunga 👇",
       "slides": [
         {
-          "kicker": "FOR FOUNDERS",
-          "title": "MVP = Minimum\nnahi, Meaningful",
-          "body": "Jo main har founder ko bolta hoon →"
+          "kicker": "APP KA KHARCHA",
+          "title": "App banwane ka kharcha kis pe depend karta hai?"
         },
         {
-          "kicker": "01",
-          "title": "Ek core action",
-          "body": "Uber: ride book karo.\nZomato: khana order karo.\n\nAapka ek action kya hai? Baaki sab baad mein."
+          "kicker": "1",
+          "title": "Features kitne hain",
+          "body": "• Login, payment, chat, maps…\n• Har feature = time"
         },
         {
-          "kicker": "02",
-          "title": "Auth ko simple rakho",
-          "body": "Phone OTP ya Google login. Bas.\nProfile editing, forgot password — v2."
+          "kicker": "2",
+          "title": "Android, iPhone ya dono",
+          "body": "• React Native se dono ek codebase se\n• Web version bhi chahiye?"
         },
         {
-          "kicker": "03",
-          "title": "Admin panel = Supabase/Retool",
-          "body": "Custom admin mat banwao MVP mein. Time aur paisa dono bachte hain."
+          "kicker": "3",
+          "title": "Design kaisa chahiye",
+          "body": "• Simple ya custom animations\n• Kitni screens"
         },
         {
-          "kicker": "04",
-          "title": "Analytics day 1",
-          "body": "Kaun kahan drop ho raha hai — yeh data hi next version decide karta hai."
+          "kicker": "4 + 5",
+          "title": "Backend + maintenance",
+          "body": "• Admin panel, database, server\n• Launch ke baad updates"
         },
         {
-          "kicker": "05",
-          "title": "4 weeks, phir users ke paas",
-          "body": "Perfect app jo kisi ne use nahi ki < buggy app jo 100 log use karte hain.",
-          "cta": true
+          "cta": true,
+          "title": "Pehle MVP banao",
+          "body": "Sirf zaroori features se shuru karo, phir users ke hisaab se badhao."
         }
       ]
     },
     {
-      "id": "p12",
+      "id": "q08_freelance",
       "type": "carousel",
-      "caption": "Node.js API ko production-ready banane ki checklist ✅\n\nYeh sab main har backend mein default karta hoon. Save it.",
+      "style": "v2",
+      "keyword": "FREELANCE",
+      "color": "#f59e0b",
+      "cover": {
+        "who": "dev",
+        "set": "desk",
+        "label": "FREELANCE CHECKLIST",
+        "q": "Freelancing shuru\nkarne se pehle",
+        "color": "#f59e0b"
+      },
+      "caption": "Freelancing ka sapna hai? Pehle yeh checklist poori karo ✅\n\nJosh mein resign nahi — plan ke saath switch.\n\n🔖 Save karo\n📲 Resign karne wale dost ko bhejo 😂\nComment \"FREELANCE\" 👇",
       "slides": [
         {
-          "kicker": "BACKEND",
-          "title": "Production-ready\nNode API checklist",
-          "body": "10 cheezein, swipe →"
+          "kicker": "FREELANCE CHECKLIST",
+          "title": "Freelancing shuru karne se pehle"
         },
         {
-          "kicker": "SECURITY",
-          "title": "Basics",
-          "body": "☐ helmet + CORS whitelist\n☐ Rate limiting\n☐ zod validation on every input\n☐ Secrets in env, never in code"
+          "kicker": "1",
+          "title": "3 project ka portfolio",
+          "body": "• Live link + code\n• Chhote real problems solve karo"
         },
         {
-          "kicker": "RELIABILITY",
-          "title": "Don't crash silently",
-          "body": "☐ Central error handler\n☐ Structured logs (pino)\n☐ Health endpoint /healthz\n☐ Graceful shutdown"
+          "kicker": "2",
+          "title": "Side mein pehle client",
+          "body": "• Job ke saath 2-3 chhote projects\n• Reviews aur referrals banao"
         },
         {
-          "kicker": "DATA",
-          "title": "DB hygiene",
-          "body": "☐ Migrations (Prisma/Drizzle)\n☐ Indexes on filter columns\n☐ Connection pooling\n☐ Daily backups tested"
+          "kicker": "3",
+          "title": "6 mahine ka backup",
+          "body": "• Shuru mein income upar-neeche hoti hai\n• Kharcha pehle se bacha ke rakho"
         },
         {
-          "kicker": "OBSERVE",
-          "title": "Know before users do",
-          "body": "☐ Sentry\n☐ Uptime monitor\n☐ Slow query alerts",
-          "cta": true
-        }
-      ]
-    },
-    {
-      "id": "p13",
-      "type": "carousel",
-      "caption": "Ek React Native app banwane ka asli kharcha kitna hai? 2026 ka honest answer 💰\n\nExact quote chahiye? Features DM karo, 24 ghante mein estimate.",
-      "slides": [
-        {
-          "kicker": "PRICING",
-          "title": "App banwane ka\nasli kharcha",
-          "body": "Honest ranges, no 'depends' →"
+          "kicker": "4 + 5",
+          "title": "Pricing + agreement",
+          "body": "• Project ke hisaab se quote\n• Scope aur payment likh ke"
         },
         {
-          "kicker": "TIER 1",
-          "title": "Simple MVP",
-          "body": "Login + 4–6 screens + basic backend\n\n⏱ 3–5 weeks\n\nExample: booking, catalogue, service app"
-        },
-        {
-          "kicker": "TIER 2",
-          "title": "Business app",
-          "body": "Payments, notifications, admin panel, maps\n\n⏱ 6–10 weeks\n\nExample: delivery, marketplace, clinic"
-        },
-        {
-          "kicker": "TIER 3",
-          "title": "Platform",
-          "body": "Multi-role, realtime, chat, analytics\n\n⏱ 3–5 months\n\nExample: Uber-like, social, fintech"
-        },
-        {
-          "kicker": "SAVE ₹",
-          "title": "Kharcha kaise kam karein",
-          "body": "• Expo + Supabase (no custom infra)\n• Ek codebase: web + iOS + Android\n• MVP first, features baad mein",
-          "cta": true
-        }
-      ]
-    },
-    {
-      "id": "p14",
-      "type": "carousel",
-      "caption": "React state management 2026: Redux zaroori nahi hai 🙅‍♂️\n\nYeh decision tree save karo.",
-      "slides": [
-        {
-          "kicker": "STATE",
-          "title": "Kaunsa state\nmanagement\nuse karein?",
-          "body": "Decision tree →"
-        },
-        {
-          "kicker": "SERVER DATA",
-          "title": "API se aaya data?",
-          "body": "→ TanStack Query / SWR\n\nCache, loading, refetch — sab handled. Redux mein mat daalo."
-        },
-        {
-          "kicker": "URL STATE",
-          "title": "Filters, tabs, page?",
-          "body": "→ URL search params\n\nShareable, back button works, refresh-safe."
-        },
-        {
-          "kicker": "LOCAL",
-          "title": "Ek component ka?",
-          "body": "→ useState / useReducer\n\nLift karo sirf jab 2+ siblings ko chahiye."
-        },
-        {
-          "kicker": "GLOBAL UI",
-          "title": "Theme, auth, cart?",
-          "body": "→ Zustand (3 lines) ya Context\n\nRedux Toolkit sirf bahut complex flows ke liye.",
-          "code": "const useCart = create(set => ({\n  items: [],\n  add: i => set(s => ({ items: [...s.items, i] }))\n}));",
-          "cta": true
-        }
-      ]
-    },
-    {
-      "id": "p15",
-      "type": "carousel",
-      "caption": "Kirana store ke liye inventory + billing app — offline-first, ~4 hafte ka plan 🛒\n\nChhote business ke liye bhi custom app affordable hai. DM 'APP' for a free consultation.",
-      "slides": [
-        {
-          "kicker": "APP IDEA",
-          "title": "Kirana billing app:\n4 weeks, offline-first",
-          "body": "Main kaise banaunga →"
-        },
-        {
-          "kicker": "PROBLEM",
-          "title": "Register mein hisaab, udhaar yaad nahi",
-          "body": "Internet kabhi hai kabhi nahi. Existing apps complex + mehenge."
-        },
-        {
-          "kicker": "BUILD",
-          "title": "RN + WatermelonDB + Node sync",
-          "body": "• Offline billing, baad mein sync\n• Barcode scan via camera\n• Udhaar (credit) ledger per customer"
-        },
-        {
-          "kicker": "FEATURES",
-          "title": "Kya banega",
-          "body": "✓ 3-tap billing\n✓ WhatsApp par bill PDF\n✓ Low-stock alerts\n✓ Daily sales report"
-        },
-        {
-          "kicker": "GOAL",
-          "title": "Billing minutes se\nseconds mein",
-          "body": "Hisaab app mein, udhaar yaad rakhne ki tension khatam.",
-          "cta": true
-        }
-      ]
-    },
-    {
-      "id": "p16",
-      "type": "carousel",
-      "caption": "Expo vs bare React Native — 2026 mein kaunsa chunein? Clear answer 👇\n\nConfused ho apne project ke liye? DM karo.",
-      "slides": [
-        {
-          "kicker": "RN",
-          "title": "Expo ya bare\nReact Native?",
-          "body": "2026 ka honest answer →"
-        },
-        {
-          "kicker": "EXPO ✅",
-          "title": "95% apps ke liye Expo",
-          "body": "• EAS Build: Mac ke bina iOS build\n• OTA updates\n• Expo Router, expo-image, camera, notifications — sab ready\n• Config plugins se native code bhi chalta hai"
-        },
-        {
-          "kicker": "BARE 🤔",
-          "title": "Bare sirf jab",
-          "body": "• Koi rare native SDK jo config plugin se na chale\n• Existing native app mein RN add karna ho"
-        },
-        {
-          "kicker": "MYTH",
-          "title": "\"Expo slow hai\"",
-          "body": "2019 ki baat. Aaj Expo = React Native + tooling. Same performance."
-        },
-        {
-          "kicker": "MY TAKE",
-          "title": "Expo se shuru karo.\nEject kabhi zaroorat nahi padegi.",
-          "body": "Main naye projects Expo par hi shuru karta hoon.",
-          "cta": true
+          "cta": true,
+          "title": "Plan ke saath jump karo",
+          "body": "Checklist poori? Tab resign. Pehle nahi."
         }
       ]
     }
@@ -2311,6 +2265,429 @@
           "sub": "Free demo menu banaunga",
           "vo": "अपने ढाबे का ऑनलाइन मेन्यू चाहिए? कमेंट करो, मेन्यू।",
           "cap": "Comment karo *MENU*"
+        }
+      ]
+    }
+  ],
+  "retiredPosts": [
+    {
+      "id": "p05",
+      "type": "carousel",
+      "caption": "Mera full-stack stack 2026 mein — jo main har client project mein use karta hoon 🧰\n\nAapke project ke liye kaunsa stack sahi hai? DM karo, 5 min mein bata dunga.",
+      "slides": [
+        {
+          "kicker": "MY STACK",
+          "title": "Jo stack main\nclients ke liye\nuse karta hoon",
+          "body": "Production-tested →"
+        },
+        {
+          "kicker": "WEB",
+          "title": "Next.js + TypeScript",
+          "body": "• App Router, Server Components\n• Tailwind + shadcn/ui\n• TanStack Query for client data"
+        },
+        {
+          "kicker": "MOBILE",
+          "title": "React Native + Expo",
+          "body": "• Expo Router, EAS Build\n• Reanimated for 60fps UI\n• OTA updates — bina store review ke fix"
+        },
+        {
+          "kicker": "BACKEND",
+          "title": "Node + Postgres",
+          "body": "• Fastify / Next API routes\n• Prisma or Drizzle ORM\n• Supabase jab speed chahiye"
+        },
+        {
+          "kicker": "SHIP",
+          "title": "Vercel · EAS · Railway",
+          "body": "• CI/CD day 1 se\n• Sentry for crashes\n• PostHog for analytics"
+        },
+        {
+          "kicker": "WHY",
+          "title": "Ek stack, web + mobile\nek hi codebase se",
+          "body": "Client ka paisa bachta hai, maintenance aasan.",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p06",
+      "type": "carousel",
+      "caption": "Aapki website 3 second mein load nahi hoti = 53% visitors chale jaate hain.\n\nYeh 5 fixes main har Next.js project mein karta hoon.\n\nApni site ka free speed report chahiye? DM 'SPEED'.",
+      "slides": [
+        {
+          "kicker": "WEB PERF",
+          "title": "Slow website =\nlost customers",
+          "body": "5 fixes jo main pehle din karta hoon →"
+        },
+        {
+          "kicker": "01",
+          "title": "next/image, always",
+          "code": "<Image src={hero} alt=\"\"\n  priority sizes=\"100vw\" />",
+          "body": "Auto WebP/AVIF, lazy load, sized correctly."
+        },
+        {
+          "kicker": "02",
+          "title": "Fonts: self-host + swap",
+          "code": "import { Inter } from 'next/font/google';\nconst inter = Inter({ subsets: ['latin'] });",
+          "body": "No layout shift, no render block."
+        },
+        {
+          "kicker": "03",
+          "title": "Server Components default",
+          "body": "Client component sirf jahan interaction hai.\n\nJS bundle 40–60% chhota."
+        },
+        {
+          "kicker": "04",
+          "title": "Dynamic import heavy stuff",
+          "code": "const Map = dynamic(() => import('./Map'),\n  { ssr: false });",
+          "body": "Charts, maps, editors — first paint ko block na karein."
+        },
+        {
+          "kicker": "05",
+          "title": "Cache properly",
+          "body": "fetch() with revalidate\nCDN headers\nISR for content pages",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p07",
+      "type": "carousel",
+      "caption": "Freelance developer hire karne se pehle yeh 6 sawal zaroor poochho 🧐\n\n(Haan, mujhse bhi 😄)\n\nProject discuss karna hai? DM open hai.",
+      "slides": [
+        {
+          "kicker": "FOR CLIENTS",
+          "title": "Developer hire\nkarne se pehle\n6 sawal",
+          "body": "Paisa bachane wali slides →"
+        },
+        {
+          "kicker": "Q1",
+          "title": "\"Code kiska hoga?\"",
+          "body": "Answer hona chahiye: aapka. GitHub repo aapke naam par, day 1 se."
+        },
+        {
+          "kicker": "Q2",
+          "title": "\"Weekly demo doge?\"",
+          "body": "Agar 'end mein dikhaunga' bole — red flag 🚩\nHar hafte working build chahiye."
+        },
+        {
+          "kicker": "Q3",
+          "title": "\"Launch ke baad kaun fix karega?\"",
+          "body": "Kitne din ka support, kya covered — pehle likhwa lo."
+        },
+        {
+          "kicker": "Q4",
+          "title": "\"Kaunsa stack aur kyun?\"",
+          "body": "Agar explain nahi kar paaye simple words mein, samjha nahi hai."
+        },
+        {
+          "kicker": "Q5 + Q6",
+          "title": "\"Pehle kya banaya?\"\n\"Store par live hai?\"",
+          "body": "Live links maango. Screenshots nahi, live apps.",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p08",
+      "type": "carousel",
+      "caption": "TypeScript mein yeh 4 patterns seekh lo, 90% 'any' khatam 💪\n\nSave + share with your team.",
+      "slides": [
+        {
+          "kicker": "TYPESCRIPT",
+          "title": "4 patterns jo\n'any' ko khatam\nkar dete hain",
+          "body": "Swipe →"
+        },
+        {
+          "kicker": "01",
+          "title": "Discriminated unions",
+          "code": "type State =\n  | { status: 'loading' }\n  | { status: 'error'; error: string }\n  | { status: 'ok'; data: User[] };\n\nif (s.status === 'ok') s.data // ✅ typed"
+        },
+        {
+          "kicker": "02",
+          "title": "satisfies",
+          "code": "const routes = {\n  home: '/',\n  profile: '/me'\n} satisfies Record<string, string>;\n\nroutes.home // literal type preserved"
+        },
+        {
+          "kicker": "03",
+          "title": "Generic components",
+          "code": "function List<T>({ items, render }: {\n  items: T[];\n  render: (t: T) => React.ReactNode;\n}) { ... }"
+        },
+        {
+          "kicker": "04",
+          "title": "zod → infer",
+          "code": "const User = z.object({\n  id: z.string(), age: z.number()\n});\ntype User = z.infer<typeof User>;",
+          "body": "Runtime validation + types, ek source.",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p09",
+      "type": "carousel",
+      "caption": "Clinic ke liye appointment app kaise banti hai — web + Android + iOS, ek codebase, ~5 hafte ka plan 🩺📱\n\nAapke business ke liye bhi app chahiye? DM 'APP'.",
+      "slides": [
+        {
+          "kicker": "APP IDEA",
+          "title": "Clinic appointment\napp — 5 weeks,\n3 platforms",
+          "body": "Main kaise banaunga →"
+        },
+        {
+          "kicker": "PROBLEM",
+          "title": "Receptionist pura din calls par",
+          "body": "Patients ko slot pata nahi, double booking, no reminders."
+        },
+        {
+          "kicker": "BUILD",
+          "title": "Expo + Supabase",
+          "body": "• Patient app (RN) + Doctor dashboard (Next.js)\n• Realtime slots via Supabase\n• WhatsApp reminders via API"
+        },
+        {
+          "kicker": "FEATURES",
+          "title": "Kya banega",
+          "body": "✓ Slot booking with live availability\n✓ Reschedule / cancel\n✓ Prescription PDF\n✓ UPI payments"
+        },
+        {
+          "kicker": "GOAL",
+          "title": "Kam calls,\nkam no-shows",
+          "body": "Doctor ka time bache, patients khush.",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p10",
+      "type": "carousel",
+      "caption": "React Native mein 60fps animations ka secret: Reanimated + UI thread 🎯\n\nSmooth app chahiye? Main wahi banata hoon. DM.",
+      "slides": [
+        {
+          "kicker": "RN ANIMATION",
+          "title": "Janky animation ka\nilaaj: Reanimated",
+          "body": "JS thread se bahar niklo →"
+        },
+        {
+          "kicker": "WHY",
+          "title": "Animated API JS thread par chalta hai",
+          "body": "JS busy = animation drop.\nReanimated worklets UI thread par chalte hain = always 60fps."
+        },
+        {
+          "kicker": "CODE",
+          "title": "Basic shared value",
+          "code": "const x = useSharedValue(0);\nconst style = useAnimatedStyle(() => ({\n  transform: [{ translateX: x.value }]\n}));\nx.value = withSpring(100);"
+        },
+        {
+          "kicker": "GESTURE",
+          "title": "Drag with Gesture Handler",
+          "code": "const pan = Gesture.Pan()\n  .onUpdate(e => { x.value = e.translationX; })\n  .onEnd(() => { x.value = withSpring(0); });"
+        },
+        {
+          "kicker": "TIP",
+          "title": "Layout animations free mein",
+          "code": "<Animated.View\n  entering={FadeInDown}\n  exiting={FadeOut}\n  layout={Layout.springify()} />",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p11",
+      "type": "carousel",
+      "caption": "MVP banane ka sahi tareeka: pehle 1 feature, phir 10 🎯\n\nBahut saare founders yahin fail hote hain.\n\nApne idea ka MVP scope free mein karwana hai? DM 'MVP'.",
+      "slides": [
+        {
+          "kicker": "FOR FOUNDERS",
+          "title": "MVP = Minimum\nnahi, Meaningful",
+          "body": "Jo main har founder ko bolta hoon →"
+        },
+        {
+          "kicker": "01",
+          "title": "Ek core action",
+          "body": "Uber: ride book karo.\nZomato: khana order karo.\n\nAapka ek action kya hai? Baaki sab baad mein."
+        },
+        {
+          "kicker": "02",
+          "title": "Auth ko simple rakho",
+          "body": "Phone OTP ya Google login. Bas.\nProfile editing, forgot password — v2."
+        },
+        {
+          "kicker": "03",
+          "title": "Admin panel = Supabase/Retool",
+          "body": "Custom admin mat banwao MVP mein. Time aur paisa dono bachte hain."
+        },
+        {
+          "kicker": "04",
+          "title": "Analytics day 1",
+          "body": "Kaun kahan drop ho raha hai — yeh data hi next version decide karta hai."
+        },
+        {
+          "kicker": "05",
+          "title": "4 weeks, phir users ke paas",
+          "body": "Perfect app jo kisi ne use nahi ki < buggy app jo 100 log use karte hain.",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p12",
+      "type": "carousel",
+      "caption": "Node.js API ko production-ready banane ki checklist ✅\n\nYeh sab main har backend mein default karta hoon. Save it.",
+      "slides": [
+        {
+          "kicker": "BACKEND",
+          "title": "Production-ready\nNode API checklist",
+          "body": "10 cheezein, swipe →"
+        },
+        {
+          "kicker": "SECURITY",
+          "title": "Basics",
+          "body": "☐ helmet + CORS whitelist\n☐ Rate limiting\n☐ zod validation on every input\n☐ Secrets in env, never in code"
+        },
+        {
+          "kicker": "RELIABILITY",
+          "title": "Don't crash silently",
+          "body": "☐ Central error handler\n☐ Structured logs (pino)\n☐ Health endpoint /healthz\n☐ Graceful shutdown"
+        },
+        {
+          "kicker": "DATA",
+          "title": "DB hygiene",
+          "body": "☐ Migrations (Prisma/Drizzle)\n☐ Indexes on filter columns\n☐ Connection pooling\n☐ Daily backups tested"
+        },
+        {
+          "kicker": "OBSERVE",
+          "title": "Know before users do",
+          "body": "☐ Sentry\n☐ Uptime monitor\n☐ Slow query alerts",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p13",
+      "type": "carousel",
+      "caption": "Ek React Native app banwane ka asli kharcha kitna hai? 2026 ka honest answer 💰\n\nExact quote chahiye? Features DM karo, 24 ghante mein estimate.",
+      "slides": [
+        {
+          "kicker": "PRICING",
+          "title": "App banwane ka\nasli kharcha",
+          "body": "Honest ranges, no 'depends' →"
+        },
+        {
+          "kicker": "TIER 1",
+          "title": "Simple MVP",
+          "body": "Login + 4–6 screens + basic backend\n\n⏱ 3–5 weeks\n\nExample: booking, catalogue, service app"
+        },
+        {
+          "kicker": "TIER 2",
+          "title": "Business app",
+          "body": "Payments, notifications, admin panel, maps\n\n⏱ 6–10 weeks\n\nExample: delivery, marketplace, clinic"
+        },
+        {
+          "kicker": "TIER 3",
+          "title": "Platform",
+          "body": "Multi-role, realtime, chat, analytics\n\n⏱ 3–5 months\n\nExample: Uber-like, social, fintech"
+        },
+        {
+          "kicker": "SAVE ₹",
+          "title": "Kharcha kaise kam karein",
+          "body": "• Expo + Supabase (no custom infra)\n• Ek codebase: web + iOS + Android\n• MVP first, features baad mein",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p14",
+      "type": "carousel",
+      "caption": "React state management 2026: Redux zaroori nahi hai 🙅‍♂️\n\nYeh decision tree save karo.",
+      "slides": [
+        {
+          "kicker": "STATE",
+          "title": "Kaunsa state\nmanagement\nuse karein?",
+          "body": "Decision tree →"
+        },
+        {
+          "kicker": "SERVER DATA",
+          "title": "API se aaya data?",
+          "body": "→ TanStack Query / SWR\n\nCache, loading, refetch — sab handled. Redux mein mat daalo."
+        },
+        {
+          "kicker": "URL STATE",
+          "title": "Filters, tabs, page?",
+          "body": "→ URL search params\n\nShareable, back button works, refresh-safe."
+        },
+        {
+          "kicker": "LOCAL",
+          "title": "Ek component ka?",
+          "body": "→ useState / useReducer\n\nLift karo sirf jab 2+ siblings ko chahiye."
+        },
+        {
+          "kicker": "GLOBAL UI",
+          "title": "Theme, auth, cart?",
+          "body": "→ Zustand (3 lines) ya Context\n\nRedux Toolkit sirf bahut complex flows ke liye.",
+          "code": "const useCart = create(set => ({\n  items: [],\n  add: i => set(s => ({ items: [...s.items, i] }))\n}));",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p15",
+      "type": "carousel",
+      "caption": "Kirana store ke liye inventory + billing app — offline-first, ~4 hafte ka plan 🛒\n\nChhote business ke liye bhi custom app affordable hai. DM 'APP' for a free consultation.",
+      "slides": [
+        {
+          "kicker": "APP IDEA",
+          "title": "Kirana billing app:\n4 weeks, offline-first",
+          "body": "Main kaise banaunga →"
+        },
+        {
+          "kicker": "PROBLEM",
+          "title": "Register mein hisaab, udhaar yaad nahi",
+          "body": "Internet kabhi hai kabhi nahi. Existing apps complex + mehenge."
+        },
+        {
+          "kicker": "BUILD",
+          "title": "RN + WatermelonDB + Node sync",
+          "body": "• Offline billing, baad mein sync\n• Barcode scan via camera\n• Udhaar (credit) ledger per customer"
+        },
+        {
+          "kicker": "FEATURES",
+          "title": "Kya banega",
+          "body": "✓ 3-tap billing\n✓ WhatsApp par bill PDF\n✓ Low-stock alerts\n✓ Daily sales report"
+        },
+        {
+          "kicker": "GOAL",
+          "title": "Billing minutes se\nseconds mein",
+          "body": "Hisaab app mein, udhaar yaad rakhne ki tension khatam.",
+          "cta": true
+        }
+      ]
+    },
+    {
+      "id": "p16",
+      "type": "carousel",
+      "caption": "Expo vs bare React Native — 2026 mein kaunsa chunein? Clear answer 👇\n\nConfused ho apne project ke liye? DM karo.",
+      "slides": [
+        {
+          "kicker": "RN",
+          "title": "Expo ya bare\nReact Native?",
+          "body": "2026 ka honest answer →"
+        },
+        {
+          "kicker": "EXPO ✅",
+          "title": "95% apps ke liye Expo",
+          "body": "• EAS Build: Mac ke bina iOS build\n• OTA updates\n• Expo Router, expo-image, camera, notifications — sab ready\n• Config plugins se native code bhi chalta hai"
+        },
+        {
+          "kicker": "BARE 🤔",
+          "title": "Bare sirf jab",
+          "body": "• Koi rare native SDK jo config plugin se na chale\n• Existing native app mein RN add karna ho"
+        },
+        {
+          "kicker": "MYTH",
+          "title": "\"Expo slow hai\"",
+          "body": "2019 ki baat. Aaj Expo = React Native + tooling. Same performance."
+        },
+        {
+          "kicker": "MY TAKE",
+          "title": "Expo se shuru karo.\nEject kabhi zaroorat nahi padegi.",
+          "body": "Main naye projects Expo par hi shuru karta hoon.",
+          "cta": true
         }
       ]
     }

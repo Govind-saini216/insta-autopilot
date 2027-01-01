@@ -234,12 +234,12 @@ const TYPES = {
     const set = setStage(sc); mood('warm'); const behind = sets[set]?.userData.behind;
     if ((sc.who || 'robo') === 'robo') { stage('studio', sc.bg || '#1b2547'); roboAt(0, 1.45, 0, t, { happy: 1, blink: blinkAt(t, 0.5) }); cam(0, 1.6, 7.0, 0, 1.55, 0); }
     else { const a = show(sc.who, 0, behind ? -0.55 : 0); a.pose({ mouth: 0, blink: 0, expr: sc.expr || 'happy', tilt: 0.05, armL: { z: -0.15 }, armR: { z: 0.5, x: -0.4, ex: -1.6 } }); behind ? cam(0, 1.6, 8.2, 0, 1.75, -0.5) : cam(0, 1.6, 8.0, 0, 1.75, 0); }
-    const lines = String(sc.q || '').split('\n').slice(0, 3); const h = 150 + lines.length * 92;
-    return `<g transform="translate(540 ${150 + h / 2}) scale(${pop(t, 0.2)})"><rect x="-470" y="${-h / 2}" width="940" height="${h}" rx="44" fill="#fff" stroke="#2a1a12" stroke-width="8"/>
+    const lines = String(sc.q || '').split('\n').slice(0, 3); const h = 150 + lines.length * 92, top = sc.top ?? 150;
+    return `<g transform="translate(540 ${top + h / 2}) scale(${pop(t, 0.2)})"><rect x="-470" y="${-h / 2}" width="940" height="${h}" rx="44" fill="#fff" stroke="#2a1a12" stroke-width="8"/>
       <rect x="-200" y="${-h / 2 - 34}" width="400" height="68" rx="34" fill="${sc.color || '#e11d48'}" stroke="#2a1a12" stroke-width="5"/>
       <text x="0" y="${-h / 2 + 14}" text-anchor="middle" font-family="B" font-weight="800" font-size="40" fill="#fff">${esc(sc.label || 'SAWAAL')}</text>
       ${lines.map((l, i) => `<text x="0" y="${-h / 2 + 125 + i * 92}" text-anchor="middle" font-family="B" font-weight="800" font-size="${l.length > 20 ? 62 : 74}" fill="#1d1d1d">${esc(l)}</text>`).join('')}</g>
-      <g transform="translate(540 ${250 + h}) scale(${pop(t, 0.6)})"><rect x="-300" y="-46" width="600" height="92" rx="46" fill="#ffd21f" stroke="#2a1a12" stroke-width="5"/><text x="0" y="16" text-anchor="middle" font-family="B" font-weight="800" font-size="46" fill="#2a1a12">${esc(sc.reply || 'Reply karo')}</text></g>`;
+      <g transform="translate(540 ${top + (sc.gap ?? 100) + h}) scale(${pop(t, 0.6)})"><rect x="-300" y="-46" width="600" height="92" rx="46" fill="#ffd21f" stroke="#2a1a12" stroke-width="5"/><text x="0" y="16" text-anchor="middle" font-family="B" font-weight="800" font-size="46" fill="#2a1a12">${esc(sc.reply || 'Reply karo')}</text></g>`;
   },
   cta(sc, t, m) {
     stage('studio', sc.bg || '#f3b11c'); mood('warm');

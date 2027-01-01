@@ -63,7 +63,7 @@ export async function renderStoryReel(story, outDir, { log = console.log } = {})
 }
 
 // Single 3D frame for an Instagram story (no voice). item = {id, scene:{type,...,cap}}
-export async function renderStoryStill(item, outDir) {
+export async function renderStoryStill(item, outDir, { clip, name } = {}) {
   fs.mkdirSync(outDir, { recursive: true });
   const work = path.join(outDir, `${item.id}_work`); fs.mkdirSync(work, { recursive: true });
   const sf = path.join(work, "story.json"), tf = path.join(work, "timing.json");
@@ -72,13 +72,13 @@ export async function renderStoryStill(item, outDir) {
   const { chromium } = await import("playwright-core");
   const srv = await serve(); const rel = (p) => "/" + path.relative(ROOT, p).split(path.sep).join("/");
   const browser = await chromium.launch({ executablePath: chromePath(), args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--no-sandbox"] });
-  const file = path.join(outDir, `${item.id}.jpg`);
+  const file = path.join(outDir, name || `${item.id}.jpg`);
   try {
     const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
     await page.goto(`http://127.0.0.1:${srv.address().port}/story/index.html?s=${encodeURIComponent(rel(sf))}&t=${encodeURIComponent(rel(tf))}`);
     await page.waitForFunction("window.__ready === true", null, { timeout: 120000 });
     await page.evaluate("window.__frame(" + (item.at ?? 3.2) + ")");
-    await page.screenshot({ path: file, type: "jpeg", quality: 92 });
+    await page.screenshot({ path: file, type: "jpeg", quality: 92, ...(clip ? { clip } : {}) });
   } finally { await browser.close(); srv.close(); fs.rmSync(work, { recursive: true, force: true }); }
   return file;
 }
