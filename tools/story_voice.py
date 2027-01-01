@@ -22,7 +22,7 @@ def main():
     lines = []
     for sc in story["scenes"]:
         sp = sc.get("speaker") or ("robo" if sc.get("type") in ("cards", "cta") else sc.get("who", "none"))
-        a, sr = k.create(sc["vo"], voice=sc.get("voice") or VOICES.get(sp, "hm_psi"), speed=float(sc.get("speed", 1.08)), lang="hi")
+        a, sr = k.create(sc["vo"], voice=sc.get("voice") or VOICES.get(sp, "hm_psi"), speed=float(sc.get("speed", story.get("speed", 1.12))), lang="hi")
         a = a.astype(np.float32); nz = np.where(np.abs(a) > 0.01)[0]
         if len(nz): a = a[max(0, nz[0] - 240): nz[-1] + 240]
         n = int(len(a) * SR / sr); a = np.interp(np.arange(n) * sr / SR, np.arange(len(a)), a).astype(np.float32)

@@ -1324,9 +1324,85 @@
       ]
     },
     {
-      "id": "s03_useeffect",
-      "keyword": "CODE",
-      "caption": "React mein ye useEffect galti bahut log karte hain — aur app baar-baar API call karta rehta hai 🔁\n\nObject ko dependency mein daaloge toh har render pe naya object = effect phir chalega. Primitive value ya useMemo use karo.\n\nAise aur React tips chahiye? Comment karo \"CODE\" 👇",
+      "id": "v01_2027ready",
+      "keyword": "2027",
+      "sign": "शर्मा स्वीट्स",
+      "hook": "2027 I'm ready!",
+      "caption": "2027 aa gaya… aur dukaan abhi bhi sirf register pe chal rahi hai? 😅\n\nIs saal ka resolution simple rakho: January mein hi dukaan online.\n1️⃣ Google pe dukaan 2️⃣ WhatsApp catalog 3️⃣ Chhoti website\n\nSend karo us dost ko jiski dukaan abhi bhi offline hai 📲\nComment \"2027\" — setup plan DM karunga 👇",
+      "scenes": [
+        {
+          "type": "talk",
+          "set": "shop",
+          "who": "sharma",
+          "speaker": "sharma",
+          "mood": "red",
+          "expr": "worried",
+          "big": "2027?",
+          "vo": "दो हज़ार सत्ताईस आ गया, और मेरी दुकान अभी भी सिर्फ़ रजिस्टर पर है।",
+          "cap": "2027 aa gaya, dukaan *abhi bhi offline*"
+        },
+        {
+          "type": "search",
+          "who": "priya",
+          "speaker": "none",
+          "query": "sweets shop open now",
+          "vo": "क्योंकि ग्राहक अब पहले फ़ोन पर ढूँढता है।",
+          "cap": "Customer pehle *phone pe* dhoondhta hai"
+        },
+        {
+          "type": "cards",
+          "speaker": "robo",
+          "title": "2027",
+          "bg": "#2a1f3d",
+          "cards": [
+            {
+              "t": "Google pe dukaan",
+              "icon": "pin"
+            },
+            {
+              "t": "WhatsApp catalog",
+              "icon": "chat"
+            },
+            {
+              "t": "Chhoti website",
+              "icon": "web"
+            }
+          ],
+          "vo": "इस साल का रेज़ोल्यूशन। गूगल पर दुकान, व्हाट्सऐप कैटलॉग, और एक छोटी वेबसाइट।",
+          "cap": "Is saal ka *resolution*"
+        },
+        {
+          "type": "chat",
+          "set": "shop",
+          "who": "sharma",
+          "speaker": "sharma",
+          "header": "Sharma Sweets · Orders",
+          "msgs": [
+            "New Year box x2",
+            "Kaju Katli 1 kg",
+            "Laddu 2 box",
+            "Delivery 7 PM?"
+          ],
+          "vo": "जनवरी में ही सेटअप, और ऑर्डर सीधा व्हाट्सऐप पर!",
+          "cap": "January mein setup, *order WhatsApp pe*"
+        },
+        {
+          "type": "cta",
+          "who": "sharma",
+          "speaker": "robo",
+          "keyword": "2027",
+          "bg": "#f3b11c",
+          "sub": "Offline dost ko bhejo",
+          "vo": "अपनी दुकान भी ऑनलाइन लानी है? कमेंट करो, दो हज़ार सत्ताईस।",
+          "cap": "Comment karo *2027*"
+        }
+      ]
+    },
+    {
+      "id": "v02_flop2026",
+      "keyword": "FLOP",
+      "hook": "Mere 2026 ke\nFLOP",
+      "caption": "2026 ke flop moments, developer edition 🎂🕯️\n\nFriday ko deploy, backup nahi, aur git ke bina code… har flop pe ek candle 😭\n2027 rules: Friday deploy nahi, roz backup, chhote commits.\n\nApna sabse bada coding flop comment karo 👇 aur us dev dost ko bhejo jo yeh sab kar chuka hai 😂",
       "scenes": [
         {
           "type": "talk",
@@ -1335,20 +1411,258 @@
           "speaker": "dev",
           "mood": "red",
           "expr": "worried",
-          "big": "API x 100",
-          "vo": "मेरा रिएक्ट ऐप, बार बार एक ही एपीआई कॉल कर रहा था।",
-          "cap": "Mera React app *baar-baar* same API call kar raha tha"
+          "big": "FLOP #1",
+          "vo": "दो हज़ार छब्बीस का पहला फ़्लॉप। शुक्रवार शाम को डिप्लॉय किया।",
+          "cap": "Flop #1: *Friday shaam* ko deploy"
         },
         {
-          "type": "code",
+          "type": "notify",
+          "set": "desk",
           "who": "dev",
           "speaker": "dev",
-          "badTitle": "Infinite calls",
-          "goodTitle": "Sirf jab id badle",
-          "bad": "const filters = { id, sort };\n\nuseEffect(() => {\n  fetchData(filters);\n}, [filters]);",
-          "good": "useEffect(() => {\n  fetchData({ id, sort });\n}, [id, sort]);",
-          "vo": "ग़लती यह थी, कि ऑब्जेक्ट को डिपेंडेंसी में डाला। हर रेंडर पर नया ऑब्जेक्ट बनता है।",
-          "cap": "Object dependency = *har render pe naya*"
+          "title": "Site down!",
+          "sub": "Saturday 2:14 AM",
+          "color": "#e11d48",
+          "vo": "और पूरा वीकेंड, साइट ठीक करने में गया।",
+          "cap": "Pura weekend *site theek* karne mein"
+        },
+        {
+          "type": "talk",
+          "set": "desk",
+          "who": "dev",
+          "speaker": "dev",
+          "expr": "worried",
+          "big": "FLOP #2",
+          "vo": "दूसरा फ़्लॉप। बैकअप नहीं लिया, और डेटाबेस उड़ गया।",
+          "cap": "Flop #2: *backup nahi* liya"
+        },
+        {
+          "type": "cards",
+          "speaker": "robo",
+          "title": "2027",
+          "bg": "#1f2937",
+          "cards": [
+            {
+              "t": "Friday deploy nahi",
+              "icon": "clock"
+            },
+            {
+              "t": "Roz auto backup",
+              "icon": "lock"
+            },
+            {
+              "t": "Chhote git commits",
+              "icon": "code"
+            }
+          ],
+          "vo": "दो हज़ार सत्ताईस के रूल्स। शुक्रवार डिप्लॉय नहीं, रोज़ बैकअप, और छोटे कमिट्स।",
+          "cap": "2027 ke *3 rules*"
+        },
+        {
+          "type": "cta",
+          "who": "dev",
+          "speaker": "robo",
+          "keyword": "FLOP",
+          "line1": "Apna flop batao",
+          "bg": "#ff4d6d",
+          "sub": "Dev dost ko tag karo",
+          "vo": "आपका सबसे बड़ा कोडिंग फ़्लॉप क्या था? कमेंट करो।",
+          "cap": "Apna *flop* comment karo"
+        }
+      ]
+    },
+    {
+      "id": "v03_upiscam",
+      "keyword": "SCAM",
+      "sign": "गुप्ता किराना",
+      "hook": "₹2000 gaye!",
+      "caption": "Customer ne payment ka screenshot dikhaya… aur paisa kabhi aaya hi nahi 😱\n\nFake payment screenshot wala scam dukaanon pe bahut hota hai.\nRule: screenshot nahi, apna bank app / soundbox / payment notification check karo — tabhi saamaan do.\n\nYeh reel apne dukaan wale dost ko zaroor bhejo 🙏\nComment \"SCAM\" 👇",
+      "scenes": [
+        {
+          "type": "talk",
+          "set": "shop",
+          "who": "sharma",
+          "speaker": "sharma",
+          "sign": "गुप्ता किराना",
+          "mood": "red",
+          "expr": "worried",
+          "big": "₹2000?",
+          "vo": "ग्राहक ने पेमेंट का स्क्रीनशॉट दिखाया, और सामान लेकर चला गया।",
+          "cap": "Customer ne *screenshot* dikhaya aur chala gaya"
+        },
+        {
+          "type": "notify",
+          "set": "shop",
+          "who": "sharma",
+          "speaker": "sharma",
+          "sign": "गुप्ता किराना",
+          "title": "Balance: no credit",
+          "sub": "Koi payment nahi aaya",
+          "color": "#e11d48",
+          "vo": "लेकिन बैंक में पैसा, कभी आया ही नहीं।",
+          "cap": "Bank mein paisa *aaya hi nahi*"
+        },
+        {
+          "type": "cards",
+          "speaker": "robo",
+          "title": "RULE",
+          "bg": "#3d1f12",
+          "cards": [
+            {
+              "t": "Screenshot pe nahi",
+              "icon": "lock"
+            },
+            {
+              "t": "Bank app dekho",
+              "icon": "star"
+            },
+            {
+              "t": "Soundbox / alert",
+              "icon": "bolt"
+            }
+          ],
+          "vo": "रूल याद रखो। स्क्रीनशॉट पर भरोसा नहीं। अपना बैंक ऐप या साउंडबॉक्स देखो, तभी सामान दो।",
+          "cap": "Screenshot nahi, *apna app* check karo"
+        },
+        {
+          "type": "chat",
+          "set": "shop",
+          "who": "sharma",
+          "speaker": "sharma",
+          "sign": "गुप्ता किराना",
+          "header": "Payments · Received",
+          "label": "Credited",
+          "msgs": [
+            "₹450 received",
+            "₹120 received",
+            "₹980 received",
+            "₹75 received"
+          ],
+          "coins": false,
+          "vo": "अब हर पेमेंट, अपने ऐप में चेक करके ही सामान देता हूँ।",
+          "cap": "Ab har payment *khud check* karta hoon"
+        },
+        {
+          "type": "cta",
+          "who": "sharma",
+          "speaker": "robo",
+          "keyword": "SCAM",
+          "bg": "#f3b11c",
+          "sub": "Dukaan wale dost ko bhejo",
+          "vo": "यह रील अपने दुकान वाले दोस्त को ज़रूर भेजो। कमेंट करो, स्कैम।",
+          "cap": "Dukaan wale dost ko *bhejo*"
+        }
+      ]
+    },
+    {
+      "id": "v04_chhotachange",
+      "keyword": "CLIENT",
+      "hook": "Client: 'Bas ek\nchhota sa change'",
+      "caption": "Client: \"bas ek chhota sa change\" 🙂\nAlso client: pura design badal do, kal tak 😭\n\nFix: kaam shuru karne se pehle scope likho, changes ki limit tay karo, extra kaam = extra time/charge.\n\nUs developer dost ko bhejo jisne yeh jhela hai 😂 Comment \"CLIENT\" 👇",
+      "scenes": [
+        {
+          "type": "talk",
+          "set": "desk",
+          "who": "dev",
+          "speaker": "dev",
+          "mood": "red",
+          "expr": "worried",
+          "big": "Bas ek?",
+          "vo": "क्लाइंट बोला, बस एक छोटा सा चेंज है।",
+          "cap": "Client: bas *ek chhota sa* change"
+        },
+        {
+          "type": "chat",
+          "set": "desk",
+          "who": "dev",
+          "speaker": "dev",
+          "header": "Client · WhatsApp",
+          "label": "Seen",
+          "msgs": [
+            "Logo thoda bada",
+            "Color bhi badlo",
+            "Pura design naya",
+            "Kal subah tak?"
+          ],
+          "coins": false,
+          "vo": "और फिर, पूरा डिज़ाइन ही बदलवा दिया, कल सुबह तक।",
+          "cap": "Phir *pura design* kal subah tak"
+        },
+        {
+          "type": "cards",
+          "speaker": "robo",
+          "title": "FIX",
+          "bg": "#14304a",
+          "cards": [
+            {
+              "t": "Scope pehle likho",
+              "icon": "code"
+            },
+            {
+              "t": "Changes ki limit",
+              "icon": "lock"
+            },
+            {
+              "t": "Extra = extra time",
+              "icon": "clock"
+            }
+          ],
+          "vo": "हल। काम से पहले स्कोप लिखो, बदलाव की लिमिट तय करो, और एक्स्ट्रा काम का अलग टाइम।",
+          "cap": "Kaam se pehle *scope likho*"
+        },
+        {
+          "type": "talk",
+          "set": "desk",
+          "who": "dev",
+          "speaker": "dev",
+          "expr": "happy",
+          "big": "Peace",
+          "bigColor": "#16a34a",
+          "vo": "अब क्लाइंट भी खुश, और मेरी नींद भी पूरी।",
+          "cap": "Client bhi khush, *neend bhi poori*"
+        },
+        {
+          "type": "cta",
+          "who": "dev",
+          "speaker": "robo",
+          "keyword": "CLIENT",
+          "bg": "#ff4d6d",
+          "sub": "Dev dost ko tag karo",
+          "vo": "उस डेवलपर दोस्त को भेजो, जिसने यह झेला है। कमेंट करो, क्लाइंट।",
+          "cap": "Dev dost ko *tag* karo"
+        }
+      ]
+    },
+    {
+      "id": "v05_sastiwebsite",
+      "keyword": "WEBSITE",
+      "sign": "मेहता बुटीक",
+      "hook": "Sasti website ka\nsach",
+      "caption": "Dost ne sasti website banwayi… 1 saal baad developer ka phone band, aur website bhi band 😬\n\nWebsite banwate waqt yeh 3 cheezein apne paas rakho:\n✅ Domain apne naam pe ✅ Hosting ka login ✅ Code/backup\n\nWebsite banwane wale dost ko bhejo 🙏 Comment \"WEBSITE\" — checklist DM karunga 👇",
+      "scenes": [
+        {
+          "type": "talk",
+          "set": "shop",
+          "who": "priya",
+          "speaker": "priya",
+          "sign": "मेहता बुटीक",
+          "mood": "red",
+          "expr": "worried",
+          "big": "Site band!",
+          "vo": "मेरी वेबसाइट अचानक बंद हो गई, और डेवलपर का फ़ोन भी बंद है।",
+          "cap": "Website band, *developer ka phone bhi* band"
+        },
+        {
+          "type": "notify",
+          "set": "shop",
+          "who": "priya",
+          "speaker": "priya",
+          "sign": "मेहता बुटीक",
+          "title": "Domain expired",
+          "sub": "Owner: kisi aur ke naam",
+          "color": "#e11d48",
+          "vo": "डोमेन भी उसी के नाम पर था, मेरे नाम पर नहीं।",
+          "cap": "Domain *kisi aur ke naam* pe tha"
         },
         {
           "type": "cards",
@@ -1357,20 +1671,94 @@
           "bg": "#2a1f3d",
           "cards": [
             {
-              "t": "Primitive deps",
-              "icon": "code"
+              "t": "Domain apne naam",
+              "icon": "star"
             },
             {
-              "t": "useMemo objects",
+              "t": "Hosting login",
+              "icon": "lock"
+            },
+            {
+              "t": "Code + backup",
+              "icon": "code"
+            }
+          ],
+          "vo": "वेबसाइट बनवाते वक़्त तीन चीज़ें अपने पास रखो। डोमेन अपने नाम, होस्टिंग का लॉगिन, और कोड का बैकअप।",
+          "cap": "Ye *3 cheezein* apne paas rakho"
+        },
+        {
+          "type": "talk",
+          "set": "shop",
+          "who": "priya",
+          "speaker": "priya",
+          "sign": "मेहता बुटीक",
+          "expr": "happy",
+          "big": "Safe",
+          "bigColor": "#16a34a",
+          "vo": "अब सब कुछ मेरे कंट्रोल में है।",
+          "cap": "Ab sab *mere control* mein"
+        },
+        {
+          "type": "cta",
+          "who": "priya",
+          "speaker": "robo",
+          "keyword": "WEBSITE",
+          "bg": "#a78bfa",
+          "sub": "Checklist DM karunga",
+          "vo": "वेबसाइट बनवाने वाले दोस्त को भेजो। कमेंट करो, वेबसाइट।",
+          "cap": "Comment karo *WEBSITE*"
+        }
+      ]
+    },
+    {
+      "id": "v06_aiwebsite",
+      "keyword": "AI",
+      "hook": "AI ne 5 minute mein\nwebsite bana di?",
+      "caption": "\"AI se 5 minute mein website\" — sach kya hai? 🤖\n\nAI se shuruaat fast hoti hai 🔥 Par payment, login, data ki safety, Google pe dikhna aur launch — yeh samajh abhi bhi chahiye.\nAI tool hai, developer ki jagah nahi… par AI use karne wala developer sabse aage hai.\n\nAgree ya disagree? Comment \"AI\" 👇",
+      "scenes": [
+        {
+          "type": "talk",
+          "set": "desk",
+          "who": "dev",
+          "speaker": "dev",
+          "mood": "red",
+          "expr": "neutral",
+          "big": "5 MIN?",
+          "vo": "एआई ने पाँच मिनट में वेबसाइट बना दी। तो क्या डेवलपर की ज़रूरत ख़त्म?",
+          "cap": "AI ne 5 min mein website? *Developer khatam?*"
+        },
+        {
+          "type": "notify",
+          "set": "desk",
+          "who": "dev",
+          "speaker": "dev",
+          "title": "Payment failed",
+          "sub": "Login bug · Site not on Google",
+          "color": "#e11d48",
+          "vo": "फिर आया पेमेंट, लॉगिन, और गूगल पर दिखने का काम।",
+          "cap": "Phir aaya *payment, login, Google*"
+        },
+        {
+          "type": "cards",
+          "speaker": "robo",
+          "title": "SACH",
+          "bg": "#1b2547",
+          "cards": [
+            {
+              "t": "AI = fast start",
               "icon": "bolt"
             },
             {
-              "t": "ESLint hooks rule",
+              "t": "Logic + safety tum",
               "icon": "lock"
+            },
+            {
+              "t": "Launch + Google",
+              "icon": "pin"
             }
           ],
-          "vo": "याद रखो तीन बातें। प्रिमिटिव डिपेंडेंसी, ऑब्जेक्ट के लिए यूज़ मेमो, और ईएसलिंट हुक्स रूल।",
-          "cap": "Yaad rakho *3 rules*"
+          "vo": "सच यह है। एआई से शुरुआत तेज़ होती है, पर लॉजिक, सेफ़्टी, और लॉन्च की समझ अभी भी चाहिए।",
+          "cap": "AI *tool hai*, jagah nahi"
         },
         {
           "type": "talk",
@@ -1378,28 +1766,30 @@
           "who": "dev",
           "speaker": "dev",
           "expr": "happy",
-          "big": "1 call ✓",
+          "big": "AI + Dev",
           "bigColor": "#16a34a",
-          "vo": "अब एपीआई सिर्फ़ तब चलती है, जब सच में ज़रूरत हो।",
-          "cap": "Ab API sirf *zaroorat pe* chalti hai"
+          "vo": "एआई इस्तेमाल करने वाला डेवलपर, सबसे आगे रहेगा।",
+          "cap": "AI use karne wala dev *sabse aage*"
         },
         {
           "type": "cta",
           "who": "dev",
           "speaker": "robo",
-          "keyword": "CODE",
-          "bg": "#ff4d6d",
-          "sub": "Full snippet DM karunga",
-          "vo": "ऐसी और रिएक्ट टिप्स चाहिए? कमेंट करो, कोड।",
-          "cap": "Comment karo *CODE*"
+          "keyword": "AI",
+          "line1": "Agree ya nahi?",
+          "bg": "#60a5fa",
+          "sub": "Comment mein batao",
+          "vo": "आप एग्री करते हो या नहीं? कमेंट करो, एआई।",
+          "cap": "Agree? Comment karo *AI*"
         }
       ]
     },
     {
-      "id": "s04_dhaba",
-      "keyword": "MENU",
+      "id": "v07_badreview",
+      "keyword": "REVIEW",
       "sign": "राजू ढाबा",
-      "caption": "Har order pe app ko commission… aur regular customer bhi app se hi order kar raha hai 🍛\n\nApna khud ka online menu + WhatsApp order link banao. Regular customers seedha aapse order karein, commission bache.\n\nApne dhabe/restaurant ka online menu chahiye? Comment karo \"MENU\" 👇",
+      "hook": "1 star review\naa gaya",
+      "caption": "Google pe 1 star review aa gaya… ab kya karein? 😰\n\nGussa nahi — politely reply karo, problem theek karo, aur khush customers se review maango. Naye customer reviews padh ke hi aate hain.\n\nApne business wale dost ko bhejo 📲 Comment \"REVIEW\" — reply template DM karunga 👇",
       "scenes": [
         {
           "type": "talk",
@@ -1409,21 +1799,33 @@
           "sign": "राजू ढाबा",
           "mood": "red",
           "expr": "worried",
-          "big": "Commission!",
-          "vo": "हर ऑर्डर पर, आधा मुनाफ़ा तो कमीशन में चला जाता है।",
-          "cap": "Har order pe munafa *commission* mein chala jaata hai"
+          "big": "1 STAR",
+          "vo": "गूगल पर एक स्टार रिव्यू आ गया, अब कौन आएगा?",
+          "cap": "Google pe *1 star* review aa gaya"
         },
         {
-          "type": "notify",
-          "set": "shop",
-          "who": "sharma",
+          "type": "results",
           "speaker": "none",
-          "sign": "राजू ढाबा",
-          "title": "New order via app",
-          "sub": "Wahi regular customer",
-          "color": "#f97316",
-          "vo": "और ऑर्डर देने वाला, वही पुराना रेगुलर ग्राहक है।",
-          "cap": "Order dene wala *wahi regular customer*"
+          "query": "dhaba near me",
+          "results": [
+            [
+              "Raju Dhaba",
+              "3.1",
+              "Reply nahi kiya"
+            ],
+            [
+              "Punjabi Rasoi",
+              "4.5",
+              "Open now"
+            ],
+            [
+              "Highway Zaika",
+              "4.3",
+              "Delivery"
+            ]
+          ],
+          "vo": "क्योंकि नए ग्राहक, पहले रिव्यू ही पढ़ते हैं।",
+          "cap": "Naye customer *reviews padhte* hain"
         },
         {
           "type": "cards",
@@ -1432,20 +1834,20 @@
           "bg": "#3d1f12",
           "cards": [
             {
-              "t": "Apna online menu",
-              "icon": "web"
-            },
-            {
-              "t": "WhatsApp order link",
+              "t": "Politely reply",
               "icon": "chat"
             },
             {
-              "t": "QR on every bill",
+              "t": "Problem theek karo",
+              "icon": "bolt"
+            },
+            {
+              "t": "Review maango",
               "icon": "star"
             }
           ],
-          "vo": "हल। अपना ऑनलाइन मेन्यू, व्हाट्सऐप ऑर्डर लिंक, और हर बिल पर क्यूआर कोड।",
-          "cap": "Fix = *apna menu, apna order*"
+          "vo": "हल। प्यार से रिप्लाई करो, दिक़्क़त ठीक करो, और ख़ुश ग्राहकों से रिव्यू माँगो।",
+          "cap": "Gussa nahi, *reply karo*"
         },
         {
           "type": "chat",
@@ -1453,25 +1855,100 @@
           "who": "sharma",
           "speaker": "sharma",
           "sign": "राजू ढाबा",
-          "header": "Raju Dhaba · Orders",
+          "header": "Google · Reviews",
+          "label": "New review 5/5",
           "msgs": [
-            "2 Dal Makhani",
-            "4 Butter Roti",
-            "1 Paneer Tikka",
-            "2 Lassi"
+            "Khana mast tha",
+            "Fast service",
+            "Dal makhani",
+            "Phir aayenge"
           ],
-          "vo": "अब रेगुलर ग्राहक, सीधा मुझसे ऑर्डर करते हैं।",
-          "cap": "Ab regular customer *seedha mujhse* order karte hain"
+          "coins": false,
+          "vo": "अब हर हफ़्ते, नए अच्छे रिव्यू आते हैं।",
+          "cap": "Ab *achhe reviews* aate hain"
         },
         {
           "type": "cta",
           "who": "sharma",
           "speaker": "robo",
-          "keyword": "MENU",
-          "bg": "#f3b11c",
-          "sub": "Free demo menu banaunga",
-          "vo": "अपने ढाबे का ऑनलाइन मेन्यू चाहिए? कमेंट करो, मेन्यू।",
-          "cap": "Comment karo *MENU*"
+          "keyword": "REVIEW",
+          "bg": "#f97316",
+          "sub": "Reply template DM karunga",
+          "vo": "रिप्लाई टेम्पलेट चाहिए? कमेंट करो, रिव्यू।",
+          "cap": "Comment karo *REVIEW*"
+        }
+      ]
+    },
+    {
+      "id": "v08_freelance",
+      "keyword": "FREELANCE",
+      "hook": "Job chhod ke\nfreelancing?",
+      "caption": "Job chhod ke freelancing shuru karein? 🤔\n\nJosh mein resign mat karo. Pehle: side mein 2–3 client, 6 mahine ka kharcha bacha ke, aur portfolio ready. Phir switch.\n\nUs dost ko bhejo jo roz resign karne ki baat karta hai 😂 Comment \"FREELANCE\" 👇",
+      "scenes": [
+        {
+          "type": "talk",
+          "set": "desk",
+          "who": "dev",
+          "speaker": "dev",
+          "mood": "red",
+          "expr": "neutral",
+          "big": "Resign?",
+          "vo": "बॉस से परेशान होकर सोचा, कल से फ़्रीलांसिंग।",
+          "cap": "Kal se *freelancing*?"
+        },
+        {
+          "type": "notify",
+          "set": "desk",
+          "who": "dev",
+          "speaker": "dev",
+          "title": "0 clients",
+          "sub": "Rent due in 5 days",
+          "color": "#e11d48",
+          "vo": "पर न क्लाइंट थे, न बचत।",
+          "cap": "Na client, *na bachat*"
+        },
+        {
+          "type": "cards",
+          "speaker": "robo",
+          "title": "PEHLE",
+          "bg": "#1f2937",
+          "cards": [
+            {
+              "t": "Side mein 2-3 client",
+              "icon": "chat"
+            },
+            {
+              "t": "6 mahine ka backup",
+              "icon": "lock"
+            },
+            {
+              "t": "Portfolio ready",
+              "icon": "web"
+            }
+          ],
+          "vo": "पहले यह करो। साइड में दो तीन क्लाइंट, छह महीने की बचत, और पोर्टफ़ोलियो तैयार।",
+          "cap": "Resign se *pehle ye karo*"
+        },
+        {
+          "type": "talk",
+          "set": "desk",
+          "who": "dev",
+          "speaker": "dev",
+          "expr": "happy",
+          "big": "Ab ready",
+          "bigColor": "#16a34a",
+          "vo": "फिर स्विच करो, बिना टेंशन के।",
+          "cap": "Phir switch, *bina tension*"
+        },
+        {
+          "type": "cta",
+          "who": "dev",
+          "speaker": "robo",
+          "keyword": "FREELANCE",
+          "bg": "#22c55e",
+          "sub": "Resign wale dost ko bhejo",
+          "vo": "उस दोस्त को भेजो, जो रोज़ रिज़ाइन की बात करता है। कमेंट करो, फ़्रीलांस।",
+          "cap": "Comment karo *FREELANCE*"
         }
       ]
     }
@@ -1682,6 +2159,160 @@
         "reply": "DM karo 'AUDIT'",
         "cap": "Main *3 improvements* bataunga"
       }
+    }
+  ],
+  "retiredStories": [
+    {
+      "id": "s03_useeffect",
+      "keyword": "CODE",
+      "caption": "React mein ye useEffect galti bahut log karte hain — aur app baar-baar API call karta rehta hai 🔁\n\nObject ko dependency mein daaloge toh har render pe naya object = effect phir chalega. Primitive value ya useMemo use karo.\n\nAise aur React tips chahiye? Comment karo \"CODE\" 👇",
+      "scenes": [
+        {
+          "type": "talk",
+          "set": "desk",
+          "who": "dev",
+          "speaker": "dev",
+          "mood": "red",
+          "expr": "worried",
+          "big": "API x 100",
+          "vo": "मेरा रिएक्ट ऐप, बार बार एक ही एपीआई कॉल कर रहा था।",
+          "cap": "Mera React app *baar-baar* same API call kar raha tha"
+        },
+        {
+          "type": "code",
+          "who": "dev",
+          "speaker": "dev",
+          "badTitle": "Infinite calls",
+          "goodTitle": "Sirf jab id badle",
+          "bad": "const filters = { id, sort };\n\nuseEffect(() => {\n  fetchData(filters);\n}, [filters]);",
+          "good": "useEffect(() => {\n  fetchData({ id, sort });\n}, [id, sort]);",
+          "vo": "ग़लती यह थी, कि ऑब्जेक्ट को डिपेंडेंसी में डाला। हर रेंडर पर नया ऑब्जेक्ट बनता है।",
+          "cap": "Object dependency = *har render pe naya*"
+        },
+        {
+          "type": "cards",
+          "speaker": "robo",
+          "title": "RULE",
+          "bg": "#2a1f3d",
+          "cards": [
+            {
+              "t": "Primitive deps",
+              "icon": "code"
+            },
+            {
+              "t": "useMemo objects",
+              "icon": "bolt"
+            },
+            {
+              "t": "ESLint hooks rule",
+              "icon": "lock"
+            }
+          ],
+          "vo": "याद रखो तीन बातें। प्रिमिटिव डिपेंडेंसी, ऑब्जेक्ट के लिए यूज़ मेमो, और ईएसलिंट हुक्स रूल।",
+          "cap": "Yaad rakho *3 rules*"
+        },
+        {
+          "type": "talk",
+          "set": "desk",
+          "who": "dev",
+          "speaker": "dev",
+          "expr": "happy",
+          "big": "1 call ✓",
+          "bigColor": "#16a34a",
+          "vo": "अब एपीआई सिर्फ़ तब चलती है, जब सच में ज़रूरत हो।",
+          "cap": "Ab API sirf *zaroorat pe* chalti hai"
+        },
+        {
+          "type": "cta",
+          "who": "dev",
+          "speaker": "robo",
+          "keyword": "CODE",
+          "bg": "#ff4d6d",
+          "sub": "Full snippet DM karunga",
+          "vo": "ऐसी और रिएक्ट टिप्स चाहिए? कमेंट करो, कोड।",
+          "cap": "Comment karo *CODE*"
+        }
+      ]
+    },
+    {
+      "id": "s04_dhaba",
+      "keyword": "MENU",
+      "sign": "राजू ढाबा",
+      "caption": "Har order pe app ko commission… aur regular customer bhi app se hi order kar raha hai 🍛\n\nApna khud ka online menu + WhatsApp order link banao. Regular customers seedha aapse order karein, commission bache.\n\nApne dhabe/restaurant ka online menu chahiye? Comment karo \"MENU\" 👇",
+      "scenes": [
+        {
+          "type": "talk",
+          "set": "shop",
+          "who": "sharma",
+          "speaker": "sharma",
+          "sign": "राजू ढाबा",
+          "mood": "red",
+          "expr": "worried",
+          "big": "Commission!",
+          "vo": "हर ऑर्डर पर, आधा मुनाफ़ा तो कमीशन में चला जाता है।",
+          "cap": "Har order pe munafa *commission* mein chala jaata hai"
+        },
+        {
+          "type": "notify",
+          "set": "shop",
+          "who": "sharma",
+          "speaker": "none",
+          "sign": "राजू ढाबा",
+          "title": "New order via app",
+          "sub": "Wahi regular customer",
+          "color": "#f97316",
+          "vo": "और ऑर्डर देने वाला, वही पुराना रेगुलर ग्राहक है।",
+          "cap": "Order dene wala *wahi regular customer*"
+        },
+        {
+          "type": "cards",
+          "speaker": "robo",
+          "title": "FIX",
+          "bg": "#3d1f12",
+          "cards": [
+            {
+              "t": "Apna online menu",
+              "icon": "web"
+            },
+            {
+              "t": "WhatsApp order link",
+              "icon": "chat"
+            },
+            {
+              "t": "QR on every bill",
+              "icon": "star"
+            }
+          ],
+          "vo": "हल। अपना ऑनलाइन मेन्यू, व्हाट्सऐप ऑर्डर लिंक, और हर बिल पर क्यूआर कोड।",
+          "cap": "Fix = *apna menu, apna order*"
+        },
+        {
+          "type": "chat",
+          "set": "shop",
+          "who": "sharma",
+          "speaker": "sharma",
+          "sign": "राजू ढाबा",
+          "header": "Raju Dhaba · Orders",
+          "msgs": [
+            "2 Dal Makhani",
+            "4 Butter Roti",
+            "1 Paneer Tikka",
+            "2 Lassi"
+          ],
+          "vo": "अब रेगुलर ग्राहक, सीधा मुझसे ऑर्डर करते हैं।",
+          "cap": "Ab regular customer *seedha mujhse* order karte hain"
+        },
+        {
+          "type": "cta",
+          "who": "sharma",
+          "speaker": "robo",
+          "keyword": "MENU",
+          "bg": "#f3b11c",
+          "sub": "Free demo menu banaunga",
+          "vo": "अपने ढाबे का ऑनलाइन मेन्यू चाहिए? कमेंट करो, मेन्यू।",
+          "cap": "Comment karo *MENU*"
+        }
+      ]
     }
   ]
 }

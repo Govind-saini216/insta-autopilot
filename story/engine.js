@@ -249,7 +249,7 @@ const TYPES = {
     cam(0, 1.6, 7.8, 0, 1.75, 0);
     const ty = Math.sin(t * 6) * 6, kw = esc(sc.keyword || STORY.keyword || 'APP');
     return `<g transform="translate(540 ${300 + ty}) scale(${pop(t, 0.2)})"><rect x="-430" y="-120" width="860" height="240" rx="50" fill="#e11d48" stroke="#2a1a12" stroke-width="8"/>
-      <text x="0" y="-20" text-anchor="middle" font-family="B" font-weight="800" font-size="62" fill="#fff">Comment karo</text>
+      <text x="0" y="-20" text-anchor="middle" font-family="B" font-weight="800" font-size="62" fill="#fff">${esc(sc.line1 || 'Comment karo')}</text>
       <text x="0" y="78" text-anchor="middle" font-family="B" font-weight="800" font-size="${kw.length > 8 ? 80 : 104}" fill="#ffd21f" stroke="#2a1a12" stroke-width="6" paint-order="stroke">"${kw}"</text></g>
       <g transform="translate(540 560) scale(${pop(t, 0.7)})"><rect x="-320" y="-50" width="640" height="84" rx="42" fill="#fff" stroke="#2a1a12" stroke-width="5"/><text x="0" y="8" text-anchor="middle" font-family="B" font-weight="800" font-size="44" fill="#2a1a12">${esc(sc.sub || 'Free demo DM karunga')}</text></g>`;
   },
@@ -274,9 +274,14 @@ window.__frame = (t) => {
   const fn = TYPES[sc.type] || TYPES.talk;
   const speakerIsRobo = sc.speaker === 'robo' || (sc.type === 'cards' && sc.speaker !== 'none') || sc.type === 'cta';
   const ovl = fn(sc, lt, speakerIsRobo || sc.speaker === 'none' ? 0 : m, sp);
+  let hook = '';   // scene-1 hook banner, on screen from the very first frame (watch-time)
+  if (i === 0 && STORY.hook) {
+    const hl = String(STORY.hook).split('\n').slice(0, 2), wob = Math.sin(lt * 7) * 1.5;
+    hook = `<g transform="translate(540 ${sc.type === 'talk' ? 250 : 1250}) rotate(${wob - 2})">` + hl.map((l, k) => `<text x="0" y="${k * 124}" text-anchor="middle" font-family="B" font-weight="800" font-size="${l.length > 16 ? 96 : 122}" fill="#ffd21f" stroke="#111" stroke-width="16" paint-order="stroke">${esc(l)}</text>`).join('') + '</g>';
+  }
   if (speakerIsRobo && robo.root.visible) robo.head.scale.y = 1 + m * 0.04;
   renderer.render(scene, camera);
-  document.getElementById('ov').innerHTML = ovl;
+  document.getElementById('ov').innerHTML = ovl + hook;
   setCaption(i, lt, sp);
   document.getElementById('flash').style.opacity = (i > 0 && lt < 0.08) ? 0.6 : (i > 0 && lt < 0.14 ? 0.25 : 0);
 };
