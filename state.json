@@ -1,5 +1,5 @@
 {
-  "postIdx": 3,
+  "postIdx": 4,
   "reelIdx": 1,
   "history": [
     {
@@ -38,6 +38,14 @@
       "at": "2026-12-31T12:28:13.076Z",
       "postId": "p04",
       "reelId": "s02_clinic"
+    },
+    {
+      "day": "2027-01-01",
+      "post": "18046565039895429",
+      "reel": null,
+      "at": "2027-01-01T07:25:48.855Z",
+      "postId": "p04",
+      "reelId": "r02"
     }
   ],
   "storyIdx": 2
